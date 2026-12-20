@@ -134,7 +134,10 @@ export function ContentPanel({
             </label>
           )}
 
-          <div className="toggle-row field--full">
+          <div
+            className="toggle-row toggle-row--clickable field--full"
+            onClick={() => onFieldsChange({ wifiHidden: !fields.wifiHidden })}
+          >
             <div>
               <div className="toggle-row__title">Hidden network</div>
               <div className="toggle-row__desc">Include hidden SSID flag for private routers</div>
@@ -144,7 +147,10 @@ export function ContentPanel({
               role="switch"
               aria-checked={fields.wifiHidden}
               className={`switch ${fields.wifiHidden ? 'switch--on' : ''}`}
-              onClick={() => onFieldsChange({ wifiHidden: !fields.wifiHidden })}
+              onClick={(e) => {
+                e.stopPropagation();
+                onFieldsChange({ wifiHidden: !fields.wifiHidden });
+              }}
             >
               <span className="switch__thumb" />
             </button>

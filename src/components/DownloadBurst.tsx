@@ -98,8 +98,11 @@ export function DownloadBurst({
   const [phase, setPhase] = useState<'charge' | 'burst' | 'exit'>('charge');
   const triggerRef = useRef(onTriggerDownload);
   const completeRef = useRef(onComplete);
-  triggerRef.current = onTriggerDownload;
-  completeRef.current = onComplete;
+
+  useEffect(() => {
+    triggerRef.current = onTriggerDownload;
+    completeRef.current = onComplete;
+  }, [onTriggerDownload, onComplete]);
 
   useEffect(() => {
     const prefersReduced =

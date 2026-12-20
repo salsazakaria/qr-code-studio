@@ -107,7 +107,7 @@ export const STYLE_PRESETS: StylePreset[] = [
     id: 'warm-ember',
     name: 'Warm Ember',
     subtitle: 'Berry to rose gradient',
-    swatches: ['#3A1D33', '#E06D94', '#FFF5FB'],
+    swatches: ['#3A1D33', '#B93B6B', '#FFF5FB'],
     style: {
       dotStyle: 'rounded',
       cornerSquareStyle: 'extra-rounded',
@@ -115,7 +115,7 @@ export const STYLE_PRESETS: StylePreset[] = [
       fgColor: '#3A1D33',
       useGradient: true,
       gradientType: 'linear',
-      gradientEndColor: '#E06D94',
+      gradientEndColor: '#B93B6B',
       gradientRotation: 45,
       customCornerColor: true,
       cornerColor: '#603852',

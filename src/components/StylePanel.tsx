@@ -278,7 +278,10 @@ export function StylePanel({
             </div>
           </div>
 
-          <div className="toggle-row">
+          <div
+            className="toggle-row toggle-row--clickable"
+            onClick={() => onStyleChange({ useGradient: !style.useGradient })}
+          >
             <div>
               <div className="toggle-row__title">Gradient dots</div>
               <div className="toggle-row__desc">Blend two colors across the QR matrix</div>
@@ -288,7 +291,10 @@ export function StylePanel({
               role="switch"
               aria-checked={style.useGradient}
               className={`switch ${style.useGradient ? 'switch--on' : ''}`}
-              onClick={() => onStyleChange({ useGradient: !style.useGradient })}
+              onClick={(e) => {
+                e.stopPropagation();
+                onStyleChange({ useGradient: !style.useGradient });
+              }}
             >
               <span className="switch__thumb" />
             </button>
@@ -354,7 +360,10 @@ export function StylePanel({
             </div>
           )}
 
-          <div className="toggle-row">
+          <div
+            className="toggle-row toggle-row--clickable"
+            onClick={() => onStyleChange({ customCornerColor: !style.customCornerColor })}
+          >
             <div>
               <div className="toggle-row__title">Custom corner accent</div>
               <div className="toggle-row__desc">Highlight the three finder eyes independently</div>
@@ -364,7 +373,10 @@ export function StylePanel({
               role="switch"
               aria-checked={style.customCornerColor}
               className={`switch ${style.customCornerColor ? 'switch--on' : ''}`}
-              onClick={() => onStyleChange({ customCornerColor: !style.customCornerColor })}
+              onClick={(e) => {
+                e.stopPropagation();
+                onStyleChange({ customCornerColor: !style.customCornerColor });
+              }}
             >
               <span className="switch__thumb" />
             </button>
@@ -392,7 +404,10 @@ export function StylePanel({
             </div>
           )}
 
-          <div className="toggle-row">
+          <div
+            className="toggle-row toggle-row--clickable"
+            onClick={() => onStyleChange({ transparentBg: !style.transparentBg })}
+          >
             <div>
               <div className="toggle-row__title">Transparent background</div>
               <div className="toggle-row__desc">Great for stickers, decks, and dark overlays</div>
@@ -402,7 +417,10 @@ export function StylePanel({
               role="switch"
               aria-checked={style.transparentBg}
               className={`switch ${style.transparentBg ? 'switch--on' : ''}`}
-              onClick={() => onStyleChange({ transparentBg: !style.transparentBg })}
+              onClick={(e) => {
+                e.stopPropagation();
+                onStyleChange({ transparentBg: !style.transparentBg });
+              }}
             >
               <span className="switch__thumb" />
             </button>
@@ -533,7 +551,12 @@ export function StylePanel({
                 </label>
               </div>
 
-              <div className="toggle-row">
+              <div
+                className="toggle-row toggle-row--clickable"
+                onClick={() =>
+                  onStyleChange({ hideBackgroundDots: !style.hideBackgroundDots })
+                }
+              >
                 <div>
                   <div className="toggle-row__title">Clear dots behind logo</div>
                   <div className="toggle-row__desc">Keeps logo edges crisp and boosts scan speed</div>
@@ -543,9 +566,10 @@ export function StylePanel({
                   role="switch"
                   aria-checked={style.hideBackgroundDots}
                   className={`switch ${style.hideBackgroundDots ? 'switch--on' : ''}`}
-                  onClick={() =>
-                    onStyleChange({ hideBackgroundDots: !style.hideBackgroundDots })
-                  }
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onStyleChange({ hideBackgroundDots: !style.hideBackgroundDots });
+                  }}
                 >
                   <span className="switch__thumb" />
                 </button>
