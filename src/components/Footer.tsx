@@ -9,7 +9,6 @@ interface FooterProps {
   onSelectMode: (mode: ContentMode) => void;
   onReplayWelcome: () => void;
   onToggleTheme: () => void;
-  onMascotWave: () => void;
 }
 
 export function Footer({
@@ -18,7 +17,6 @@ export function Footer({
   onSelectMode,
   onReplayWelcome,
   onToggleTheme,
-  onMascotWave,
 }: FooterProps) {
   const logoSrc = themeMode === 'dark' ? hearthNavPink : hearthNavMaroon;
 
@@ -176,39 +174,28 @@ export function Footer({
                 <span>GitHub Repo</span>
                 <ArrowUpRight size={13} />
               </a>
-              <button
-                type="button"
-                className="footer-link"
-                onClick={onReplayWelcome}
-              >
-                Meet the Mascot
-              </button>
             </div>
           </div>
         </div>
 
-        {/* Oversized Architectural Hearth Signature Strip */}
-        <div className="footer-display" aria-hidden="true">
-          <button
-            type="button"
-            className="footer-display__mascot"
-            onClick={onMascotWave}
-            tabIndex={-1}
-            title="Say hi to Hearth"
-          >
-            <img src={logoSrc} alt="" />
-          </button>
-          <span className="footer-display__word">hearth</span>
-          <span className="footer-display__tag">QR</span>
-        </div>
-
         {/* Bottom Meta & Chunky Action Pills */}
         <div className="footer-bottom">
-          <span className="footer-legal">
-            © {new Date().getFullYear()} hearth qr · Private by design
-          </span>
+          <span className="footer-legal">© 2027 hearth</span>
 
           <div className="footer-links">
+            <a
+              className="footer-icon-btn"
+              href="https://x.com/salsa_creates"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Follow on X"
+              title="Follow @salsa_creates on X"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </a>
+
             <a
               className="footer-pill"
               href="https://github.com/salsazakaria/qr-code-studio"

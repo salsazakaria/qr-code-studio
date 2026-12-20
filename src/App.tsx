@@ -289,7 +289,6 @@ export default function App() {
         onToggleTheme={() =>
           setThemeMode((prev) => (prev === 'dark' ? 'light' : 'dark'))
         }
-        onMascotWave={() => showToast('helloooow from Hearth!')}
       />
 
       {toast && (
