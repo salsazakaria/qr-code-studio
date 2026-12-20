@@ -247,7 +247,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 11px 22px;
+  padding: 13px 26px;
   border-radius: var(--radius-pill);
   border: none;
   background: transparent;
@@ -297,8 +297,8 @@ button {
 }
 
 .icon-circle-btn {
-  width: 46px;
-  height: 46px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   border: none;
   background: var(--bg-nav);
@@ -318,7 +318,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 14px 28px;
+  padding: 16px 32px;
   border-radius: var(--radius-pill);
   border: none;
   background: var(--brand-pink);
@@ -490,7 +490,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 12px 18px;
+  padding: 14px 20px;
   border-radius: var(--radius-pill);
   border: none;
   background: transparent;
@@ -601,7 +601,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 11px 20px;
+  padding: 13px 22px;
   border-radius: var(--radius-pill);
   border: none;
   background: var(--bg-subtle);
@@ -693,7 +693,7 @@ button {
 }
 
 .chip {
-  padding: 11px 18px;
+  padding: 13px 20px;
   border-radius: var(--radius-pill);
   border: none;
   background: var(--bg-subtle);
@@ -884,7 +884,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 16px;
+  padding: 12px 18px;
   border-radius: var(--radius-pill);
   border: none;
   background: var(--bg-subtle);
@@ -1105,7 +1105,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 9px;
-  padding: 18px 30px;
+  padding: 20px 34px;
   border-radius: var(--radius-pill);
   border: none;
   background: var(--cta-primary-bg);
@@ -1134,7 +1134,7 @@ button {
 
 .stage__secondary-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 52px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 56px;
   gap: 8px;
 }
 
@@ -1143,7 +1143,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  padding: 14px 16px;
+  padding: 16px 20px;
   white-space: nowrap;
   border-radius: var(--radius-pill);
   border: none;
@@ -1246,7 +1246,7 @@ button {
 }
 
 .saved-btn-load {
-  padding: 10px 18px;
+  padding: 12px 22px;
   border-radius: var(--radius-pill);
   border: none;
   background: var(--chip-active-bg);
@@ -1316,7 +1316,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 12px 20px;
+  padding: 14px 24px;
   border-radius: var(--radius-pill);
   background: var(--bg-subtle);
   color: var(--ink-primary);
@@ -1364,7 +1364,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 11px 18px;
+  padding: 13px 22px;
   border-radius: var(--radius-pill);
   border: none;
   background: var(--bg-subtle);
@@ -1427,8 +1427,8 @@ button {
   }
 
   .nav-cta {
-    width: 46px;
-    height: 46px;
+    width: 50px;
+    height: 50px;
     padding: 0;
     border-radius: 50%;
     justify-content: center;
