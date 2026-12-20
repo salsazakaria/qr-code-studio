@@ -717,6 +717,24 @@ button {
   background: var(--brand-blush);
 }
 
+.dropzone__info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.dropzone__text {
+  min-width: 0;
+}
+
+.dropzone__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
 .dropzone__preview {
   width: 48px;
   height: 48px;
@@ -1387,5 +1405,20 @@ button {
 
   .stage__secondary-row {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .dropzone {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .dropzone__actions {
+    width: 100%;
+  }
+
+  .dropzone__upload-btn {
+    flex: 1;
+    justify-content: center;
   }
 }

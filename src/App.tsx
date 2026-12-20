@@ -11,7 +11,7 @@ import { StylePanel } from './components/StylePanel';
 import { PreviewStage } from './components/PreviewStage';
 import { SavedHistory } from './components/SavedHistory';
 
-const STORAGE_KEY = 'qr-studio-saved-v1';
+const STORAGE_KEY = 'hearth-qr-saved-v1';
 
 function loadSavedItems(): SavedQRItem[] {
   try {
@@ -197,7 +197,7 @@ export default function App() {
           <div>
             <div className="hero-eyebrow">
               <span className="hero-eyebrow__dot" />
-              <span>Daily Ship · Day 1</span>
+              <span>Completely free QR generator</span>
             </div>
             <h1 className="hero-title">Your home for crisp QR codes.</h1>
             <p className="hero-subtitle">

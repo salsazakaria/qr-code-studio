@@ -56,7 +56,7 @@ export function ContentPanel({
             <input
               type="url"
               className="input"
-              placeholder="https://hearth.app"
+              placeholder="https://your.app"
               value={fields.url}
               onChange={(e) => onFieldsChange({ url: e.target.value })}
             />
@@ -88,7 +88,7 @@ export function ContentPanel({
             <input
               type="text"
               className="input"
-              placeholder="HearthStudio-5G"
+              placeholder="HearthCafe"
               value={fields.wifiSsid}
               onChange={(e) => onFieldsChange({ wifiSsid: e.target.value })}
             />
@@ -149,7 +149,7 @@ export function ContentPanel({
             <input
               type="email"
               className="input"
-              placeholder="hello@hearth.app"
+              placeholder="hello@your.app"
               value={fields.emailTo}
               onChange={(e) => onFieldsChange({ emailTo: e.target.value })}
             />
@@ -218,7 +218,7 @@ export function ContentPanel({
             <input
               type="email"
               className="input"
-              placeholder="alex@hearth.app"
+              placeholder="alex@your.app"
               value={fields.vcardEmail}
               onChange={(e) => onFieldsChange({ vcardEmail: e.target.value })}
             />
@@ -240,7 +240,7 @@ export function ContentPanel({
             <input
               type="url"
               className="input"
-              placeholder="https://hearth.app"
+              placeholder="https://your.app"
               value={fields.vcardWebsite}
               onChange={(e) => onFieldsChange({ vcardWebsite: e.target.value })}
             />

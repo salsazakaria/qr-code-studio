@@ -387,7 +387,7 @@ export function StylePanel({
       {tab === 'logo' && (
         <div className="stack-md">
           <div className="dropzone">
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <div className="dropzone__info">
               <div className="dropzone__preview">
                 {style.logoDataUrl ? (
                   <img src={style.logoDataUrl} alt="Selected logo" />
@@ -395,7 +395,7 @@ export function StylePanel({
                   <Sparkles size={20} color="#D96BB6" />
                 )}
               </div>
-              <div>
+              <div className="dropzone__text">
                 <div className="toggle-row__title">
                   {style.logoDataUrl ? 'Center logo active' : 'Upload custom logo'}
                 </div>
@@ -403,7 +403,7 @@ export function StylePanel({
               </div>
             </div>
 
-            <div style={{ display: 'flex', gap: 8 }}>
+            <div className="dropzone__actions">
               <input
                 ref={fileInputRef}
                 type="file"
@@ -413,7 +413,7 @@ export function StylePanel({
               />
               <button
                 type="button"
-                className="btn-subtle"
+                className="btn-subtle dropzone__upload-btn"
                 onClick={() => fileInputRef.current?.click()}
               >
                 <Upload size={14} />
@@ -425,6 +425,7 @@ export function StylePanel({
                   className="btn-subtle"
                   onClick={() => onStyleChange({ logoDataUrl: null, logoPresetId: null })}
                   title="Remove logo"
+                  aria-label="Remove logo"
                 >
                   <X size={14} />
                 </button>
