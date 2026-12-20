@@ -67,12 +67,6 @@ export function PreviewStage({
   return (
     <aside className="stage-sticky" aria-label="Live QR code preview">
       <div className="stage">
-        <div className="stage__ribbons" aria-hidden="true">
-          <div className="stage__ribbon stage__ribbon--pink" />
-          <div className="stage__ribbon stage__ribbon--berry" />
-          <div className="stage__ribbon stage__ribbon--peach" />
-        </div>
-
         <div className="stage__content">
           <div className="stage__top">
             <div className="stage-pill" title={scan.hint}>

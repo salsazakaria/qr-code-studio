@@ -931,49 +931,6 @@ button {
   border: 1px solid var(--border-light);
 }
 
-/* Hearth warm diagonal ribbons inside the dark stage */
-.stage__ribbons {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.stage__ribbon {
-  position: absolute;
-  border-radius: 24px;
-  opacity: 0.58;
-  transform: rotate(-22deg);
-}
-
-.stage__ribbon--pink {
-  width: 150%;
-  height: 112px;
-  top: -18px;
-  left: -25%;
-  background: linear-gradient(90deg, rgba(236, 159, 210, 0.34), rgba(96, 56, 82, 0.72));
-}
-
-.stage__ribbon--berry {
-  width: 150%;
-  height: 130px;
-  bottom: 72px;
-  left: -20%;
-  background: linear-gradient(90deg, rgba(217, 107, 182, 0.34), rgba(58, 29, 51, 0.55));
-}
-
-.stage__ribbon--peach {
-  width: 150%;
-  height: 96px;
-  bottom: -44px;
-  left: -15%;
-  background: linear-gradient(90deg, rgba(255, 211, 191, 0.28), rgba(236, 159, 210, 0.24));
-}
-
-.stage--light .stage__ribbons {
-  opacity: 0.2;
-}
-
 .stage__content {
   position: relative;
   z-index: 2;
