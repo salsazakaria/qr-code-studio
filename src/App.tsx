@@ -221,7 +221,7 @@ export default function App() {
           <div>
             <div className="hero-eyebrow">
               <span className="hero-eyebrow__dot" />
-              <span>Completely free QR generator</span>
+              <span>Completely free</span>
             </div>
             <h1 className="hero-title">
               Your home for
@@ -280,7 +280,7 @@ export default function App() {
               <span>100% client-side Hearth QR Studio</span>
             </div>
             <p className="footer-card__note">
-              Zero trackers, zero uploads. Every QR code is rendered locally in your browser.
+              Completely free, completely customizable. Zero trackers, zero uploads. Every QR code is rendered locally in your browser.
             </p>
           </div>
 
