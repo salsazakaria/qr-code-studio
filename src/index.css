@@ -547,16 +547,31 @@ button {
 }
 
 .input,
-.textarea,
 .select {
   width: 100%;
-  padding: 12px 14px;
-  border-radius: var(--radius-input);
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
   border: 1.5px solid transparent;
   background: var(--bg-subtle);
   color: var(--ink-primary);
   font-size: 14.5px;
   outline: none;
+  transition:
+    background-color 0.25s var(--ease-hearth),
+    border-color 0.25s var(--ease-hearth);
+}
+
+.textarea {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 24px;
+  border: 1.5px solid transparent;
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+  font-size: 14.5px;
+  outline: none;
+  resize: vertical;
+  min-height: 86px;
   transition:
     background-color 0.25s var(--ease-hearth),
     border-color 0.25s var(--ease-hearth);
@@ -572,11 +587,6 @@ button {
 .select:focus {
   background: var(--bg-surface);
   border-color: var(--brand-pink);
-}
-
-.textarea {
-  resize: vertical;
-  min-height: 86px;
 }
 
 /* Style Sub-Tabs */
@@ -707,8 +717,8 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 12px;
-  border-radius: var(--radius-input);
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
   background: var(--bg-subtle);
   border: 1.5px solid transparent;
 }
@@ -1864,10 +1874,7 @@ button {
   .card,
   .stage,
   .pill-bar,
-  .input,
   .textarea,
-  .select,
-  .color-control,
   .color-swatch-input,
   .color-swatch-input::-webkit-color-swatch,
   .toggle-row,
