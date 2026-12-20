@@ -39,10 +39,10 @@
   --footer-backdrop-bg: #EC9FD2;
   --toast-bg: #3A1D33;
   --toast-ink: #FFFDFB;
-  --cta-primary-bg: #FFE4F6;
-  --cta-primary-ink: #3A1D33;
-  --cta-primary-hover-bg: #EC9FD2;
-  --stage-bg: #432339;
+  --cta-primary-bg: #EC9FD2;
+  --cta-primary-ink: #1B1B1B;
+  --cta-primary-hover-bg: #F5B8E0;
+  --stage-bg: #0E0E0E;
   --stage-border: transparent;
 
   --accent-peach: #FFD3BF;
@@ -100,8 +100,8 @@
   --cta-primary-bg: #EC9FD2;
   --cta-primary-ink: #1B1B1B;
   --cta-primary-hover-bg: #F5B8E0;
-  --stage-bg: #432339;
-  --stage-border: rgba(236, 159, 210, 0.16);
+  --stage-bg: #0E0E0E;
+  --stage-border: #222222;
 
   --border-light: #222222;
 }
@@ -1152,17 +1152,18 @@ button {
   padding: 11px 12px;
   white-space: nowrap;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 253, 251, 0.16);
-  background: rgba(255, 253, 251, 0.08);
-  color: var(--ink-light);
+  border: 1px solid rgba(236, 159, 210, 0.26);
+  background: rgba(236, 159, 210, 0.13);
+  color: #FFE4F6;
   font-size: 13.5px;
   font-weight: 600;
   backdrop-filter: blur(16px);
-  transition: background-color 0.25s var(--ease-hearth), transform 0.25s var(--ease-hearth);
+  transition: background-color 0.25s var(--ease-hearth), border-color 0.25s var(--ease-hearth), transform 0.25s var(--ease-hearth);
 }
 
 .btn-stage-glass:hover {
-  background: rgba(255, 253, 251, 0.16);
+  background: rgba(236, 159, 210, 0.24);
+  border-color: rgba(236, 159, 210, 0.45);
   transform: translateY(-1px);
 }
 
