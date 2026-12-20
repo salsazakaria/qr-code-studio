@@ -237,8 +237,8 @@ export default function App() {
               for a <span className="hero-title__accent">square of dots.</span>
             </h1>
             <p className="hero-subtitle">
-              Style colors, gradients, and logos with live scan-contrast checks. Export vector SVG or
-              high-res PNG — 100% private in your browser.
+              No accounts, no expiring links, no $9.99/mo &ldquo;pro&rdquo; tier. Just custom
+              colors, logos, and unlimited sexy PNG or SVG downloads.
             </p>
           </div>
         </section>
