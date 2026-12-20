@@ -61,9 +61,9 @@ export function Footer({
             </a>
 
             <h2 className="footer-headline">
-              Make every scan
+              Free forever.
               <br />
-              <span className="footer-headline__accent">feel like home.</span>
+              Tell Big QR <span className="footer-headline__accent">we said hi.</span>
             </h2>
 
             <p className="footer-card__note">

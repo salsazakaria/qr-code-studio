@@ -232,9 +232,9 @@ export default function App() {
               <span>Completely free</span>
             </div>
             <h1 className="hero-title">
-              Your home for
+              Stop paying rent
               <br />
-              crisp <span className="hero-title__accent">QR codes.</span>
+              for a <span className="hero-title__accent">square of dots.</span>
             </h1>
             <p className="hero-subtitle">
               Style colors, gradients, and logos with live scan-contrast checks. Export vector SVG or
