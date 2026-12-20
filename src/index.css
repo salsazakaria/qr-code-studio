@@ -775,6 +775,12 @@ button {
   color: var(--chip-active-ink);
 }
 
+.chip--soft-active,
+.chip--soft-active:hover {
+  background: var(--badge-bg);
+  color: var(--badge-ink);
+}
+
 /* Color Picker Row */
 .color-control {
   display: flex;

@@ -166,7 +166,7 @@ export function StylePanel({
                 <button
                   key={item.id}
                   type="button"
-                  className={`chip ${style.dotStyle === item.id ? 'chip--active' : ''}`}
+                  className={`chip ${style.dotStyle === item.id ? 'chip--soft-active' : ''}`}
                   onClick={() => onStyleChange({ dotStyle: item.id })}
                 >
                   {item.label}
@@ -184,7 +184,7 @@ export function StylePanel({
                     key={item.id}
                     type="button"
                     className={`chip ${
-                      style.cornerSquareStyle === item.id ? 'chip--active' : ''
+                      style.cornerSquareStyle === item.id ? 'chip--soft-active' : ''
                     }`}
                     onClick={() => onStyleChange({ cornerSquareStyle: item.id })}
                   >
@@ -201,7 +201,7 @@ export function StylePanel({
                   <button
                     key={item.id}
                     type="button"
-                    className={`chip ${style.cornerDotStyle === item.id ? 'chip--active' : ''}`}
+                    className={`chip ${style.cornerDotStyle === item.id ? 'chip--soft-active' : ''}`}
                     onClick={() => onStyleChange({ cornerDotStyle: item.id })}
                   >
                     {item.label}
