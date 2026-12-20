@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * Triggers a one-time bouncy horizontal peek animation when a horizontally
- * scrollable tab bar scrolls into view on mobile/narrow screens.
+ * Triggers a bouncy horizontal peek animation every time a horizontally
+ * scrollable tab bar scrolls back into view on mobile/narrow screens.
  */
 export function useScrollPeek() {
   const barRef = useRef<HTMLDivElement | null>(null);
@@ -13,49 +13,61 @@ export function useScrollPeek() {
     if (!el || typeof window === 'undefined') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    let hasPeeked = false;
+    let wasInView = false;
     let delayTimer: number | null = null;
     let endTimer: number | null = null;
 
-    const cancelPeek = () => {
-      hasPeeked = true;
-      if (delayTimer) window.clearTimeout(delayTimer);
-      if (endTimer) window.clearTimeout(endTimer);
+    const clearTimers = () => {
+      if (delayTimer) {
+        window.clearTimeout(delayTimer);
+        delayTimer = null;
+      }
+      if (endTimer) {
+        window.clearTimeout(endTimer);
+        endTimer = null;
+      }
+    };
+
+    const cancelCurrentPeek = () => {
+      clearTimers();
       setPeeking(false);
     };
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (!entry.isIntersecting || hasPeeked) continue;
-          // Only peek when the bar actually overflows horizontally (mobile / narrow screens)
-          if (el.scrollWidth <= el.clientWidth + 8) continue;
+          if (entry.intersectionRatio >= 0.55) {
+            if (wasInView) continue;
+            wasInView = true;
 
-          hasPeeked = true;
-          observer.disconnect();
+            if (el.scrollWidth <= el.clientWidth + 8) continue;
 
-          delayTimer = window.setTimeout(() => {
-            if (el.scrollLeft > 4) return;
-            setPeeking(true);
-            endTimer = window.setTimeout(() => {
-              setPeeking(false);
-            }, 1150);
-          }, 240);
+            clearTimers();
+            delayTimer = window.setTimeout(() => {
+              if (el.scrollLeft > 4) return;
+              setPeeking(true);
+              endTimer = window.setTimeout(() => {
+                setPeeking(false);
+              }, 1150);
+            }, 200);
+          } else if (!entry.isIntersecting) {
+            wasInView = false;
+            cancelCurrentPeek();
+          }
         }
       },
-      { threshold: 0.65 }
+      { threshold: [0, 0.55] }
     );
 
     observer.observe(el);
-    el.addEventListener('touchstart', cancelPeek, { passive: true, once: true });
-    el.addEventListener('pointerdown', cancelPeek, { passive: true, once: true });
+    el.addEventListener('touchstart', cancelCurrentPeek, { passive: true });
+    el.addEventListener('pointerdown', cancelCurrentPeek, { passive: true });
 
     return () => {
       observer.disconnect();
-      if (delayTimer) window.clearTimeout(delayTimer);
-      if (endTimer) window.clearTimeout(endTimer);
-      el.removeEventListener('touchstart', cancelPeek);
-      el.removeEventListener('pointerdown', cancelPeek);
+      clearTimers();
+      el.removeEventListener('touchstart', cancelCurrentPeek);
+      el.removeEventListener('pointerdown', cancelCurrentPeek);
     };
   }, []);
 
