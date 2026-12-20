@@ -89,10 +89,12 @@ export function StylePanel({
         </button>
       </div>
 
-      <div className="section-tabs" role="tablist" aria-label="Customization panels">
+      <div className="pill-bar" role="tablist" aria-label="Customization panels">
         <button
           type="button"
-          className={`section-tab ${tab === 'themes' ? 'section-tab--active' : ''}`}
+          role="tab"
+          aria-selected={tab === 'themes'}
+          className={`pill-tab ${tab === 'themes' ? 'pill-tab--active' : ''}`}
           onClick={() => setTab('themes')}
         >
           <Shapes size={15} />
@@ -100,7 +102,9 @@ export function StylePanel({
         </button>
         <button
           type="button"
-          className={`section-tab ${tab === 'colors' ? 'section-tab--active' : ''}`}
+          role="tab"
+          aria-selected={tab === 'colors'}
+          className={`pill-tab ${tab === 'colors' ? 'pill-tab--active' : ''}`}
           onClick={() => setTab('colors')}
         >
           <Palette size={15} />
@@ -108,7 +112,9 @@ export function StylePanel({
         </button>
         <button
           type="button"
-          className={`section-tab ${tab === 'logo' ? 'section-tab--active' : ''}`}
+          role="tab"
+          aria-selected={tab === 'logo'}
+          className={`pill-tab ${tab === 'logo' ? 'pill-tab--active' : ''}`}
           onClick={() => setTab('logo')}
         >
           <ImagePlus size={15} />
@@ -116,7 +122,9 @@ export function StylePanel({
         </button>
         <button
           type="button"
-          className={`section-tab ${tab === 'export' ? 'section-tab--active' : ''}`}
+          role="tab"
+          aria-selected={tab === 'export'}
+          className={`pill-tab ${tab === 'export' ? 'pill-tab--active' : ''}`}
           onClick={() => setTab('export')}
         >
           <Sliders size={15} />

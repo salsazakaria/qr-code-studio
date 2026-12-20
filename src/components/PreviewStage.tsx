@@ -2,8 +2,6 @@ import { useEffect, useRef } from 'react';
 import QRCodeStyling from 'qr-code-styling';
 import {
   Download,
-  FileCode2,
-  Copy,
   BookmarkPlus,
   RotateCcw,
 } from 'lucide-react';
@@ -121,7 +119,6 @@ export function PreviewStage({
                 className="btn-stage-glass"
                 onClick={onDownloadSvg}
               >
-                <FileCode2 size={15} />
                 <span>SVG</span>
               </button>
 
@@ -130,7 +127,6 @@ export function PreviewStage({
                 className="btn-stage-glass"
                 onClick={onCopyImage}
               >
-                <Copy size={15} />
                 <span>Copy PNG</span>
               </button>
 
