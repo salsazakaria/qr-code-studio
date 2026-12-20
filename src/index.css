@@ -1338,15 +1338,14 @@ button {
 .footer-backdrop {
   margin-top: auto;
   background: var(--footer-backdrop-bg);
-  padding: 28px 24px 32px;
+  padding: 28px;
   border-top-left-radius: 44px;
   border-top-right-radius: 44px;
   transition: background-color 0.3s var(--ease-hearth);
 }
 
 .footer-card {
-  max-width: 1200px;
-  margin: 0 auto;
+  width: 100%;
   background: var(--bg-surface);
   border-radius: var(--radius-card);
   padding: 44px 48px 34px;
@@ -1709,7 +1708,7 @@ button {
   }
 
   .footer-backdrop {
-    padding: 16px 14px 20px;
+    padding: 16px;
     border-top-left-radius: 34px;
     border-top-right-radius: 34px;
   }
