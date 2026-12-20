@@ -476,21 +476,31 @@ button {
 /* Content Mode Pills */
 .pill-bar {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  flex-wrap: nowrap;
+  width: 100%;
+  gap: 4px;
   padding: 5px;
   border-radius: var(--radius-pill);
   background: var(--bg-subtle);
   margin-bottom: 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pill-bar::-webkit-scrollbar {
+  display: none;
 }
 
 .pill-tab {
-  flex: 1 1 auto;
+  flex: 1 1 0;
+  min-width: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 14px 20px;
+  padding: 14px 10px;
+  white-space: nowrap;
   border-radius: var(--radius-pill);
   border: none;
   background: transparent;
@@ -1449,7 +1459,12 @@ button {
   }
 
   .pill-bar {
-    border-radius: 26px;
+    border-radius: var(--radius-pill);
+  }
+
+  .pill-tab {
+    flex: 0 0 auto;
+    padding: 13px 16px;
   }
 
   .preset-grid {
