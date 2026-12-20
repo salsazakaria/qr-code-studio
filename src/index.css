@@ -823,11 +823,15 @@ button {
 .stage-sticky {
   position: sticky;
   top: 86px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .stage {
   position: relative;
   overflow: hidden;
+  width: 100%;
+  min-width: 0;
   border-radius: var(--radius-hero);
   background: var(--bg-dark);
   color: var(--ink-light);
@@ -889,6 +893,8 @@ button {
 .stage__content {
   position: relative;
   z-index: 2;
+  width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1017,16 +1023,19 @@ button {
 
 .stage__meta {
   width: 100%;
+  min-width: 0;
   text-align: center;
 }
 
 .stage__payload {
+  display: block;
+  width: 100%;
+  min-width: 0;
   font-size: 13px;
   color: var(--ink-dark-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 100%;
   margin: 0 auto 4px;
 }
 
@@ -1089,7 +1098,7 @@ button {
 
 .stage__secondary-row {
   display: grid;
-  grid-template-columns: 1fr 1fr auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 46px;
   gap: 8px;
 }
 
@@ -1098,7 +1107,8 @@ button {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  padding: 11px 14px;
+  padding: 11px 12px;
+  white-space: nowrap;
   border-radius: var(--radius-pill);
   border: 1px solid rgba(255, 253, 251, 0.16);
   background: rgba(255, 253, 251, 0.08);
@@ -1362,7 +1372,7 @@ button {
 /* Responsive */
 @media (max-width: 980px) {
   .studio-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .stage-sticky {
@@ -1405,8 +1415,8 @@ button {
     grid-template-columns: 1fr;
   }
 
-  .stage__secondary-row {
-    grid-template-columns: 1fr 1fr;
+  .stage {
+    padding: 20px;
   }
 
   .dropzone {

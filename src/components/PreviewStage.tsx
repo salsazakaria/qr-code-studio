@@ -106,7 +106,7 @@ export function PreviewStage({
 
           <div className="stage__meta">
             <p className="stage__payload" title={payload}>
-              {payload}
+              {payload.replace(/\s*\n\s*/g, ' · ')}
             </p>
             <p className="stage__hint">{scan.hint}</p>
           </div>

@@ -199,7 +199,11 @@ export default function App() {
               <span className="hero-eyebrow__dot" />
               <span>Completely free QR generator</span>
             </div>
-            <h1 className="hero-title">Your home for crisp QR codes.</h1>
+            <h1 className="hero-title">
+              Your home for
+              <br />
+              crisp QR codes.
+            </h1>
             <p className="hero-subtitle">
               Style colors, gradients, and logos with live scan-contrast checks. Export vector SVG or
               high-res PNG — 100% private in your browser.
