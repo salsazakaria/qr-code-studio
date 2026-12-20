@@ -1,7 +1,6 @@
 import { ArrowUp, ArrowUpRight, Sparkles, Moon, Sun } from 'lucide-react';
 import type { ContentMode } from '../types/qr';
-import hearthNavMaroon from '../assets/hearth-nav-maroon.svg';
-import hearthNavPink from '../assets/hearth-nav-pink.svg';
+import { HearthFlameMascot } from './HearthFlameMascot';
 
 interface FooterProps {
   themeMode: 'light' | 'dark';
@@ -18,8 +17,6 @@ export function Footer({
   onReplayWelcome,
   onToggleTheme,
 }: FooterProps) {
-  const logoSrc = themeMode === 'dark' ? hearthNavPink : hearthNavMaroon;
-
   const jumpToMode = (mode: ContentMode) => {
     onSelectMode(mode);
     const el = document.getElementById('builder');
@@ -46,11 +43,9 @@ export function Footer({
                 scrollToTop();
               }}
             >
-              <img
-                src={logoSrc}
-                alt=""
-                aria-hidden="true"
-                className="brand-mark__flame"
+              <HearthFlameMascot
+                bodyFill="var(--brand-ink)"
+                eyeFill="var(--bg-surface)"
               />
               <span className="brand-mark__word">
                 <span className="brand-mark__hea">hea</span>

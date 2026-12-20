@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Download, Moon, Sun } from 'lucide-react';
-import hearthNavMaroon from '../assets/hearth-nav-maroon.svg';
-import hearthNavPink from '../assets/hearth-nav-pink.svg';
+import { HearthFlameMascot } from './HearthFlameMascot';
 
 interface NavbarProps {
   activeSection: 'builder' | 'presets' | 'saved';
@@ -33,19 +32,14 @@ export function Navbar({
       <div className="container navbar__inner">
         <a
           href="#top"
-          className="brand-mark"
+          className="brand-mark brand-mark--nav"
           onClick={(e) => {
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: 'smooth' });
             onNavigate('builder');
           }}
         >
-          <img
-            src={themeMode === 'dark' ? hearthNavPink : hearthNavMaroon}
-            alt=""
-            aria-hidden="true"
-            className="brand-mark__flame"
-          />
+          <HearthFlameMascot bodyFill="#EC9FD2" eyeFill="var(--bg-canvas)" />
           <span className="brand-mark__label">
             <span className="brand-mark__word">
               <span className="brand-mark__hea">hea</span>

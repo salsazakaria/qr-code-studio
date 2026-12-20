@@ -207,6 +207,20 @@ button {
   transition: opacity 0.25s var(--ease-hearth), color 0.25s var(--ease-hearth);
 }
 
+.brand-mark--nav {
+  color: var(--brand-pink);
+}
+
+.brand-mark--nav .brand-mark__qr {
+  background: var(--brand-pink);
+  color: var(--bg-canvas);
+}
+
+.mascot-eyes {
+  transition: transform 0.12s var(--ease-hearth);
+  will-change: transform;
+}
+
 .brand-mark:hover {
   opacity: 0.78;
 }
