@@ -46,12 +46,14 @@ export function Navbar({
             aria-hidden="true"
             className="brand-mark__flame"
           />
-          <span className="brand-mark__word">
-            <span className="brand-mark__hea">hea</span>
-            <span className="brand-mark__r">r</span>
-            <span>th</span>
+          <span className="brand-mark__label">
+            <span className="brand-mark__word">
+              <span className="brand-mark__hea">hea</span>
+              <span className="brand-mark__r">r</span>
+              <span>th</span>
+            </span>
+            <span className="brand-mark__qr">QR</span>
           </span>
-          <span className="brand-mark__qr">QR</span>
         </a>
 
         <nav className="nav-pill" aria-label="Primary navigation">
