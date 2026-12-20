@@ -13,7 +13,7 @@
   --bg-berry-deep: #2B1325;
   --bg-berry-mid: #603852;
 
-  --brand-ink: #3A1D33;
+  --brand-ink: #432339;
   --brand-pink: #EC9FD2;
   --brand-blush: #FFE4F6;
   --brand-rose: #D96BB6;
@@ -197,13 +197,13 @@ button {
 .brand-mark {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   text-decoration: none;
   color: var(--brand-ink);
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 22px;
-  letter-spacing: -0.02em;
+  font-size: 25px;
+  line-height: 1;
   transition: opacity 0.25s var(--ease-hearth), color 0.25s var(--ease-hearth);
 }
 
@@ -211,21 +211,43 @@ button {
   opacity: 0.78;
 }
 
-.brand-mark__icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: #EC9FD2;
+.brand-mark__flame {
+  width: 26px;
+  height: 32.6px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.brand-mark__word {
+  display: inline-flex;
+  align-items: baseline;
+  transform: translateY(1px);
+}
+
+.brand-mark__hea {
+  letter-spacing: -0.01em;
+}
+
+.brand-mark__r {
+  letter-spacing: 0.01em;
+}
+
+.brand-mark__qr {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-}
-
-.brand-mark__symbol {
-  width: 19.2px;
-  height: 24px;
-  display: block;
+  margin-left: 2px;
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: var(--brand-ink);
+  color: var(--bg-canvas);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  transform: translateY(1px);
+  transition: background-color 0.25s var(--ease-hearth);
 }
 
 .nav-pill {
@@ -1890,7 +1912,7 @@ button {
 
 /* Max Corner Smoothing (Figma/iOS-style continuous squircle curvature on all rounded rectangles) */
 @supports (corner-shape: squircle) {
-  .brand-mark__icon,
+  .brand-mark__qr,
   .card,
   .stage,
   .textarea,

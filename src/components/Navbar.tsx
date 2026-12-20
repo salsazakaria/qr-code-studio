@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Download, Moon, Sun } from 'lucide-react';
-import hearthAppIconSymbol from '../assets/hearth-app-icon-symbol.svg';
-import hearthAppIconSymbolDark from '../assets/hearth-app-icon-symbol-dark.svg';
+import hearthNavMaroon from '../assets/hearth-nav-maroon.svg';
+import hearthNavPink from '../assets/hearth-nav-pink.svg';
 
 interface NavbarProps {
   activeSection: 'builder' | 'presets' | 'saved';
@@ -40,14 +40,18 @@ export function Navbar({
             onNavigate('builder');
           }}
         >
-          <span className="brand-mark__icon" aria-hidden="true">
-            <img
-              src={themeMode === 'dark' ? hearthAppIconSymbolDark : hearthAppIconSymbol}
-              alt=""
-              className="brand-mark__symbol"
-            />
+          <img
+            src={themeMode === 'dark' ? hearthNavPink : hearthNavMaroon}
+            alt=""
+            aria-hidden="true"
+            className="brand-mark__flame"
+          />
+          <span className="brand-mark__word">
+            <span className="brand-mark__hea">hea</span>
+            <span className="brand-mark__r">r</span>
+            <span>th</span>
           </span>
-          <span>hearth qr</span>
+          <span className="brand-mark__qr">QR</span>
         </a>
 
         <nav className="nav-pill" aria-label="Primary navigation">
