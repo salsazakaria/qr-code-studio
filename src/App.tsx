@@ -238,7 +238,7 @@ export default function App() {
             </h1>
             <p className="hero-subtitle">
               No accounts, no expiring links, no $9.99/mo &ldquo;pro&rdquo; tier. Just custom
-              colors, logos, and unlimited sexy PNG or SVG downloads.
+              colors, logos, sexy PNG or SVG, &amp; unlimited downloads.
             </p>
           </div>
         </section>
