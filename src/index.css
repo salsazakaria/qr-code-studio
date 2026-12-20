@@ -42,7 +42,7 @@
   --cta-primary-bg: #FFE4F6;
   --cta-primary-ink: #3A1D33;
   --cta-primary-hover-bg: #EC9FD2;
-  --stage-bg: #1B1A1A;
+  --stage-bg: #432339;
   --stage-border: transparent;
 
   --accent-peach: #FFD3BF;
@@ -100,8 +100,8 @@
   --cta-primary-bg: #EC9FD2;
   --cta-primary-ink: #1B1B1B;
   --cta-primary-hover-bg: #F5B8E0;
-  --stage-bg: #131315;
-  --stage-border: #222222;
+  --stage-bg: #432339;
+  --stage-border: rgba(236, 159, 210, 0.16);
 
   --border-light: #222222;
 }

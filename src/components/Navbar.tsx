@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Download, Moon, Sun } from 'lucide-react';
 import hearthAppIconSymbol from '../assets/hearth-app-icon-symbol.svg';
+import hearthAppIconSymbolDark from '../assets/hearth-app-icon-symbol-dark.svg';
 
 interface NavbarProps {
   activeSection: 'builder' | 'presets' | 'saved';
@@ -41,7 +42,7 @@ export function Navbar({
         >
           <span className="brand-mark__icon" aria-hidden="true">
             <img
-              src={hearthAppIconSymbol}
+              src={themeMode === 'dark' ? hearthAppIconSymbolDark : hearthAppIconSymbol}
               alt=""
               className="brand-mark__symbol"
             />

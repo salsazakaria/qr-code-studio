@@ -52,7 +52,7 @@ export function assessScanability(opts: {
 }): ScanabilityAssessment {
   const effectiveBg = opts.transparentBg
     ? opts.stageBackdrop === 'dark'
-      ? '#1C1C1C'
+      ? '#432339'
       : '#FDFCFE'
     : opts.bgColor;
 

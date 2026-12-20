@@ -226,7 +226,7 @@ export default function App() {
             <h1 className="hero-title">
               Your home for
               <br />
-              crisp <span className="hero-title__accent">QR codes</span>.
+              crisp <span className="hero-title__accent">QR codes.</span>
             </h1>
             <p className="hero-subtitle">
               Style colors, gradients, and logos with live scan-contrast checks. Export vector SVG or
