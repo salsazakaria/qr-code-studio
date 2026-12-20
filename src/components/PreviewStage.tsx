@@ -14,6 +14,7 @@ import { assessScanability } from '../utils/contrast';
 interface PreviewStageProps {
   payload: string;
   style: QRStyleConfig;
+  themeMode: 'light' | 'dark';
   onDownloadPng: () => void;
   onDownloadSvg: () => void;
   onCopyImage: () => void;
@@ -24,6 +25,7 @@ interface PreviewStageProps {
 export function PreviewStage({
   payload,
   style,
+  themeMode,
   onDownloadPng,
   onDownloadSvg,
   onCopyImage,
@@ -61,7 +63,7 @@ export function PreviewStage({
     gradientEndColor: style.gradientEndColor,
     bgColor: style.bgColor,
     transparentBg: style.transparentBg,
-    stageBackdrop: 'dark',
+    stageBackdrop: themeMode,
   });
 
   return (

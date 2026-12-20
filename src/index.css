@@ -42,8 +42,12 @@
   --cta-primary-bg: #EC9FD2;
   --cta-primary-ink: #1B1B1B;
   --cta-primary-hover-bg: #F5B8E0;
-  --stage-bg: #0E0E0E;
-  --stage-border: transparent;
+  --stage-bg: var(--bg-surface);
+  --stage-border: var(--border-light);
+  --stage-sec-bg: #FFE4F6;
+  --stage-sec-border: rgba(236, 159, 210, 0.45);
+  --stage-sec-ink: #3A1D33;
+  --stage-sec-hover-bg: #F8CBE8;
 
   --accent-peach: #FFD3BF;
   --accent-mint: #2EC08B;
@@ -100,8 +104,12 @@
   --cta-primary-bg: #EC9FD2;
   --cta-primary-ink: #1B1B1B;
   --cta-primary-hover-bg: #F5B8E0;
-  --stage-bg: #0E0E0E;
-  --stage-border: #222222;
+  --stage-bg: var(--bg-surface);
+  --stage-border: var(--border-light);
+  --stage-sec-bg: rgba(236, 159, 210, 0.13);
+  --stage-sec-border: rgba(236, 159, 210, 0.26);
+  --stage-sec-ink: #FFE4F6;
+  --stage-sec-hover-bg: rgba(236, 159, 210, 0.24);
 
   --border-light: #222222;
 }
@@ -909,7 +917,7 @@ button {
   display: block;
 }
 
-/* Hearth Dark Hero Showcase Stage (Right Column) */
+/* Hearth QR Showcase Stage (Right Column — matches Content & Style card surface) */
 .stage-sticky {
   position: sticky;
   top: 86px;
@@ -922,18 +930,12 @@ button {
   overflow: hidden;
   width: 100%;
   min-width: 0;
-  border-radius: var(--radius-hero);
+  border-radius: var(--radius-card);
   background: var(--stage-bg);
   border: 1px solid var(--stage-border);
-  color: var(--ink-light);
-  padding: 26px;
-  transition: background-color 0.35s var(--ease-hearth), color 0.35s var(--ease-hearth), border-color 0.35s var(--ease-hearth);
-}
-
-.stage--light {
-  background: var(--bg-surface);
   color: var(--ink-primary);
-  border: 1px solid var(--border-light);
+  padding: 24px;
+  transition: background-color 0.35s var(--ease-hearth), color 0.35s var(--ease-hearth), border-color 0.35s var(--ease-hearth);
 }
 
 .stage__content {
@@ -963,15 +965,8 @@ button {
   border-radius: var(--radius-pill);
   font-size: 12.5px;
   font-weight: 600;
-  background: rgba(255, 253, 251, 0.1);
-  border: 1px solid rgba(255, 253, 251, 0.14);
-  backdrop-filter: blur(18px);
-  color: var(--ink-light);
-}
-
-.stage--light .stage-pill {
-  background: var(--bg-canvas);
-  border-color: var(--border-light);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
   color: var(--ink-primary);
 }
 
@@ -997,25 +992,18 @@ button {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 253, 251, 0.14);
-  background: rgba(255, 253, 251, 0.08);
-  color: var(--ink-light);
+  border: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  backdrop-filter: blur(12px);
   transition: transform 0.25s var(--ease-hearth), background-color 0.25s var(--ease-hearth);
 }
 
 .stage-icon-btn:hover {
   transform: scale(1.06);
-  background: rgba(255, 253, 251, 0.18);
-}
-
-.stage--light .stage-icon-btn {
-  background: var(--bg-subtle);
-  border-color: var(--border-light);
-  color: var(--ink-primary);
+  background: var(--brand-blush);
 }
 
 /* QR Preview Frame */
@@ -1025,17 +1013,11 @@ button {
   aspect-ratio: 1 / 1;
   border-radius: 22px;
   padding: 14px;
-  background: rgba(255, 253, 251, 0.08);
-  border: 1px solid rgba(255, 253, 251, 0.16);
-  backdrop-filter: blur(20px);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.stage--light .qr-frame {
-  background: var(--bg-canvas);
-  border-color: var(--border-light);
 }
 
 .qr-mount {
@@ -1076,25 +1058,18 @@ button {
   width: 100%;
   min-width: 0;
   font-size: 13px;
-  color: var(--ink-dark-muted);
+  font-weight: 500;
+  color: var(--ink-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   margin: 0 auto 4px;
 }
 
-.stage--light .stage__payload {
-  color: var(--ink-muted);
-}
-
 .stage__hint {
   font-size: 12px;
-  color: rgba(255, 253, 251, 0.62);
-  margin: 0;
-}
-
-.stage--light .stage__hint {
   color: var(--ink-muted);
+  margin: 0;
 }
 
 /* Primary Action Buttons (Signature Hearth #FFE4F6 / #EC9FD2 Pink CTA) */
@@ -1152,18 +1127,17 @@ button {
   padding: 11px 12px;
   white-space: nowrap;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(236, 159, 210, 0.26);
-  background: rgba(236, 159, 210, 0.13);
-  color: #FFE4F6;
+  border: 1px solid var(--stage-sec-border);
+  background: var(--stage-sec-bg);
+  color: var(--stage-sec-ink);
   font-size: 13.5px;
   font-weight: 600;
-  backdrop-filter: blur(16px);
   transition: background-color 0.25s var(--ease-hearth), border-color 0.25s var(--ease-hearth), transform 0.25s var(--ease-hearth);
 }
 
 .btn-stage-glass:hover {
-  background: rgba(236, 159, 210, 0.24);
-  border-color: rgba(236, 159, 210, 0.45);
+  background: var(--stage-sec-hover-bg);
+  border-color: var(--brand-pink);
   transform: translateY(-1px);
 }
 

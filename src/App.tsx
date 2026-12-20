@@ -256,6 +256,7 @@ export default function App() {
           <PreviewStage
             payload={payload}
             style={style}
+            themeMode={themeMode}
             onDownloadPng={handleDownloadPng}
             onDownloadSvg={handleDownloadSvg}
             onCopyImage={handleCopyImage}
