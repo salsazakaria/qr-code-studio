@@ -277,7 +277,7 @@ export default function App() {
           <div>
             <div className="brand-mark footer-card__title" style={{ fontSize: 18 }}>
               <ShieldCheck size={18} color="currentColor" className="footer-card__icon" />
-              <span>100% client-side Hearth QR Studio</span>
+              <span>100% client-side</span>
             </div>
             <p className="footer-card__note">
               Completely free, completely customizable. Zero trackers, zero uploads. Every QR code is rendered locally in your browser.
