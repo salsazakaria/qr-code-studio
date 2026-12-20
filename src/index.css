@@ -169,9 +169,9 @@ button {
 
 .container {
   width: 100%;
-  max-width: 1260px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 0 32px;
+  padding: 0 24px;
 }
 
 /* Sticky Hearth Navbar */
@@ -179,12 +179,12 @@ button {
   position: sticky;
   top: 0;
   z-index: 40;
-  padding: 22px 0;
+  padding: 16px 0;
   transition: padding 0.35s var(--ease-hearth);
 }
 
 .navbar--scrolled {
-  padding: 14px 0;
+  padding: 12px 0;
 }
 
 .navbar__inner {
@@ -235,8 +235,8 @@ button {
   transform: translate(-50%, -50%);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px;
+  gap: 4px;
+  padding: 5px;
   border-radius: var(--radius-pill);
   background: var(--bg-nav);
   backdrop-filter: blur(16px);
@@ -247,7 +247,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 10px 20px;
+  padding: 11px 22px;
   border-radius: var(--radius-pill);
   border: none;
   background: transparent;
@@ -297,8 +297,8 @@ button {
 }
 
 .icon-circle-btn {
-  width: 42px;
-  height: 42px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   border: none;
   background: var(--bg-nav);
@@ -318,7 +318,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 24px;
+  padding: 14px 28px;
   border-radius: var(--radius-pill);
   border: none;
   background: var(--brand-pink);
@@ -355,7 +355,7 @@ button {
 
 /* Compact Hero Header */
 .hero-intro {
-  padding: 32px 0 40px;
+  padding: 18px 0 28px;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -367,14 +367,14 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 16px;
+  padding: 6px 14px;
   border-radius: var(--radius-pill);
   background: var(--bg-surface);
   border: 1px solid var(--border-light);
   color: var(--ink-primary);
   font-size: 13px;
   font-weight: 600;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .hero-eyebrow__dot {
@@ -399,32 +399,32 @@ button {
 }
 
 .hero-subtitle {
-  margin: 14px 0 0;
-  font-size: 16.5px;
+  margin: 10px 0 0;
+  font-size: 16px;
   color: var(--ink-muted);
-  max-width: 560px;
+  max-width: 540px;
 }
 
 /* Main Split Workspace */
 .studio-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
-  gap: 28px;
+  gap: 24px;
   align-items: start;
-  padding-bottom: 64px;
+  padding-bottom: 48px;
 }
 
 .studio-controls {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 20px;
 }
 
 /* Hearth Bento Card */
 .card {
   background: var(--bg-surface);
   border-radius: var(--radius-card);
-  padding: 34px;
+  padding: 28px;
   border: 1px solid var(--border-light);
 }
 
@@ -433,7 +433,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
 .card__title {
@@ -478,10 +478,10 @@ button {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 6px;
+  padding: 5px;
   border-radius: var(--radius-pill);
   background: var(--bg-subtle);
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .pill-tab {
@@ -490,7 +490,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 11px 16px;
+  padding: 12px 18px;
   border-radius: var(--radius-pill);
   border: none;
   background: transparent;
@@ -519,13 +519,13 @@ button {
 .field-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 14px;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .field--full {
@@ -549,7 +549,7 @@ button {
 .input,
 .select {
   width: 100%;
-  padding: 14px 20px;
+  padding: 12px 18px;
   border-radius: var(--radius-pill);
   border: 1.5px solid transparent;
   background: var(--bg-subtle);
@@ -563,7 +563,7 @@ button {
 
 .textarea {
   width: 100%;
-  padding: 16px 20px;
+  padding: 14px 18px;
   border-radius: 24px;
   border: 1.5px solid transparent;
   background: var(--bg-subtle);
@@ -592,8 +592,8 @@ button {
 /* Style Sub-Tabs */
 .section-tabs {
   display: flex;
-  gap: 10px;
-  margin-bottom: 24px;
+  gap: 8px;
+  margin-bottom: 20px;
   flex-wrap: wrap;
 }
 
@@ -601,7 +601,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 10px 18px;
+  padding: 11px 20px;
   border-radius: var(--radius-pill);
   border: none;
   background: var(--bg-subtle);
@@ -628,16 +628,16 @@ button {
 .preset-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 24px;
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
 .preset-card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
-  padding: 16px 18px;
+  gap: 8px;
+  padding: 12px;
   border-radius: var(--radius-sub);
   border: 1.5px solid var(--border-light);
   background: var(--bg-subtle);
@@ -693,7 +693,7 @@ button {
 }
 
 .chip {
-  padding: 10px 16px;
+  padding: 11px 18px;
   border-radius: var(--radius-pill);
   border: none;
   background: var(--bg-subtle);
@@ -764,8 +764,8 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding: 16px 18px;
+  gap: 12px;
+  padding: 12px 14px;
   border-radius: var(--radius-input);
   background: var(--bg-subtle);
 }
@@ -822,8 +822,8 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 20px 22px;
+  gap: 14px;
+  padding: 16px;
   border-radius: var(--radius-sub);
   border: 1.5px dashed var(--dropzone-border);
   background: var(--dropzone-bg);
@@ -884,7 +884,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 13px;
+  padding: 10px 16px;
   border-radius: var(--radius-pill);
   border: none;
   background: var(--bg-subtle);
@@ -953,7 +953,7 @@ button {
   background: var(--stage-bg);
   border: 1px solid var(--stage-border);
   color: var(--stage-ink);
-  padding: 34px;
+  padding: 28px;
   transition: background-color 0.35s var(--ease-hearth), color 0.35s var(--ease-hearth), border-color 0.35s var(--ease-hearth);
 }
 
@@ -965,7 +965,7 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
 }
 
 .stage__top {
@@ -1105,7 +1105,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 9px;
-  padding: 17px 28px;
+  padding: 18px 30px;
   border-radius: var(--radius-pill);
   border: none;
   background: var(--cta-primary-bg);
@@ -1134,7 +1134,7 @@ button {
 
 .stage__secondary-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 46px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 52px;
   gap: 8px;
 }
 
@@ -1143,7 +1143,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  padding: 13px 16px;
+  padding: 14px 16px;
   white-space: nowrap;
   border-radius: var(--radius-pill);
   border: none;
@@ -1171,20 +1171,20 @@ button {
 
 /* Saved History Section */
 .saved-section {
-  padding-bottom: 72px;
+  padding-bottom: 56px;
 }
 
 .saved-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 16px;
+  gap: 14px;
 }
 
 .saved-card {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 20px;
+  gap: 12px;
+  padding: 16px;
   border-radius: 26px;
   background: var(--bg-subtle);
   border: 1.5px solid transparent;
@@ -1246,7 +1246,7 @@ button {
 }
 
 .saved-btn-load {
-  padding: 7px 14px;
+  padding: 10px 18px;
   border-radius: var(--radius-pill);
   border: none;
   background: var(--chip-active-bg);
@@ -1280,9 +1280,9 @@ button {
 .footer-backdrop {
   margin-top: auto;
   background: var(--footer-backdrop-bg);
-  padding: 36px 32px 40px;
-  border-top-left-radius: 36px;
-  border-top-right-radius: 36px;
+  padding: 28px 24px 32px;
+  border-top-left-radius: 32px;
+  border-top-right-radius: 32px;
   transition: background-color 0.3s var(--ease-hearth);
 }
 
@@ -1292,7 +1292,7 @@ button {
   background: var(--bg-surface);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-card);
-  padding: 30px 34px;
+  padding: 24px 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1316,7 +1316,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 9px 16px;
+  padding: 12px 20px;
   border-radius: var(--radius-pill);
   background: var(--bg-subtle);
   color: var(--ink-primary);
@@ -1364,7 +1364,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 14px;
+  padding: 11px 18px;
   border-radius: var(--radius-pill);
   border: none;
   background: var(--bg-subtle);
@@ -1423,16 +1423,12 @@ button {
 
 @media (max-width: 640px) {
   .container {
-    padding: 0 18px;
-  }
-
-  .hero-intro {
-    padding: 20px 0 28px;
+    padding: 0 16px;
   }
 
   .nav-cta {
-    width: 42px;
-    height: 42px;
+    width: 46px;
+    height: 46px;
     padding: 0;
     border-radius: 50%;
     justify-content: center;
@@ -1443,21 +1439,13 @@ button {
   }
 
   .card {
-    padding: 24px;
+    padding: 20px;
     border-radius: 32px;
   }
 
   .stage {
-    padding: 24px;
+    padding: 22px;
     border-radius: 32px;
-  }
-
-  .footer-backdrop {
-    padding: 24px 18px 28px;
-  }
-
-  .footer-card {
-    padding: 24px;
   }
 
   .pill-bar {
