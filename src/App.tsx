@@ -247,8 +247,8 @@ export default function App() {
       <footer className="footer-backdrop">
         <div className="footer-card">
           <div>
-            <div className="brand-mark" style={{ fontSize: 18 }}>
-              <ShieldCheck size={18} color="#3A1D33" />
+            <div className="brand-mark footer-card__title" style={{ fontSize: 18 }}>
+              <ShieldCheck size={18} color="#3A1D33" className="footer-card__icon" />
               <span>100% client-side Hearth QR Studio</span>
             </div>
             <p className="footer-card__note">

@@ -1423,4 +1423,12 @@ button {
     flex: 1;
     justify-content: center;
   }
+
+  .footer-card__icon {
+    display: none;
+  }
+
+  .footer-card__title {
+    gap: 0;
+  }
 }
