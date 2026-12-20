@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import QRCodeStyling from 'qr-code-styling';
 import {
-  Download,
   BookmarkPlus,
   RotateCcw,
 } from 'lucide-react';
@@ -109,8 +108,7 @@ export function PreviewStage({
               className="btn-hearth-primary"
               onClick={onDownloadPng}
             >
-              <Download size={18} />
-              <span>Download PNG ({style.exportSize}px)</span>
+              <span>Download PNG</span>
             </button>
 
             <div className="stage__secondary-row">

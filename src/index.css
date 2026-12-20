@@ -1696,6 +1696,10 @@ button {
     border-radius: 32px;
   }
 
+  .btn-stage-glass {
+    padding: 15px 12px;
+  }
+
   .pill-bar {
     border-radius: var(--radius-pill);
   }
