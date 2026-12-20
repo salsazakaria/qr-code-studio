@@ -47,9 +47,9 @@
   --stage-ink: #F3F1EE;
   --stage-muted: #A29D97;
   --stage-pill-bg: #1B1B1E;
-  --stage-pill-border: #2A2A2E;
+  --stage-pill-border: transparent;
   --stage-frame-bg: #18181B;
-  --stage-frame-border: #26262A;
+  --stage-frame-border: transparent;
   --stage-sec-bg: #1E1E20;
   --stage-sec-border: transparent;
   --stage-sec-ink: #F3F1EE;
@@ -60,8 +60,8 @@
   --accent-coral: #FF7243;
   --accent-gold: #FAE59A;
 
-  --border-light: rgba(58, 29, 51, 0.08);
-  --border-dark: rgba(255, 253, 251, 0.1);
+  --border-light: transparent;
+  --border-dark: transparent;
 
   --radius-hero: 28px;
   --radius-card: 24px;
@@ -111,19 +111,19 @@
   --cta-primary-ink: #1B1B1B;
   --cta-primary-hover-bg: #F5B8E0;
   --stage-bg: #0E0E0E;
-  --stage-border: #222222;
+  --stage-border: transparent;
   --stage-ink: #F3F1EE;
   --stage-muted: #A29D97;
   --stage-pill-bg: #1B1B1E;
-  --stage-pill-border: #2A2A2E;
+  --stage-pill-border: transparent;
   --stage-frame-bg: #18181B;
-  --stage-frame-border: #26262A;
+  --stage-frame-border: transparent;
   --stage-sec-bg: #1E1E20;
   --stage-sec-border: transparent;
   --stage-sec-ink: #F3F1EE;
   --stage-sec-hover-bg: #2A2A2D;
 
-  --border-light: #222222;
+  --border-light: transparent;
 }
 
 *,
