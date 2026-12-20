@@ -66,7 +66,7 @@ export function WelcomeSplash({ onFinish }: WelcomeSplashProps) {
       <div className="welcome-stage">
         {/* Speech bubble popping out to the left of the mascot, matching reference */}
         <div className="welcome-bubble">
-          <span className="welcome-bubble__text">Hi, welcome!</span>
+          <span className="welcome-bubble__text">helloooow</span>
           <svg
             className="welcome-bubble__tail"
             width="22"
