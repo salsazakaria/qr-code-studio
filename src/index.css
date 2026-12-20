@@ -50,10 +50,10 @@
   --stage-pill-border: #2A2A2E;
   --stage-frame-bg: #18181B;
   --stage-frame-border: #26262A;
-  --stage-sec-bg: rgba(236, 159, 210, 0.13);
-  --stage-sec-border: rgba(236, 159, 210, 0.26);
-  --stage-sec-ink: #FFE4F6;
-  --stage-sec-hover-bg: rgba(236, 159, 210, 0.24);
+  --stage-sec-bg: #1E1E20;
+  --stage-sec-border: transparent;
+  --stage-sec-ink: #F3F1EE;
+  --stage-sec-hover-bg: #2A2A2D;
 
   --accent-peach: #FFD3BF;
   --accent-mint: #2EC08B;
@@ -118,10 +118,10 @@
   --stage-pill-border: #2A2A2E;
   --stage-frame-bg: #18181B;
   --stage-frame-border: #26262A;
-  --stage-sec-bg: rgba(236, 159, 210, 0.13);
-  --stage-sec-border: rgba(236, 159, 210, 0.26);
-  --stage-sec-ink: #FFE4F6;
-  --stage-sec-hover-bg: rgba(236, 159, 210, 0.24);
+  --stage-sec-bg: #1E1E20;
+  --stage-sec-border: transparent;
+  --stage-sec-ink: #F3F1EE;
+  --stage-sec-hover-bg: #2A2A2D;
 
   --border-light: #222222;
 }
