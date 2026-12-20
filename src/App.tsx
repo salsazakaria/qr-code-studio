@@ -246,8 +246,8 @@ export default function App() {
               for <span className="hero-title__accent">a square of dots.</span>
             </h1>
             <p className="hero-subtitle">
-              No accounts, no expiring links, no $9.99/mo &ldquo;pro&rdquo; tier. Just custom
-              branding, colors, logos, sexy PNG or SVG, &amp; unlimited downloads.
+              No accounts, no expiring links, no $9.99/mo. Just custom branding, colors, logos,
+              sexy PNG or SVG, &amp; unlimited downloads.
             </p>
           </div>
         </section>
