@@ -19,6 +19,9 @@ interface PreviewStageProps {
   onReset: () => void;
 }
 
+const PREVIEW_SIZE = 280;
+const PREVIEW_BG_ROUND = 16 / (PREVIEW_SIZE / 2);
+
 export function PreviewStage({
   payload,
   style,
@@ -36,7 +39,9 @@ export function PreviewStage({
     const container = mountRef.current;
     if (!container) return;
 
-    const qr = new QRCodeStyling(buildQROptions(payload, style, 280, 'svg'));
+    const qr = new QRCodeStyling(
+      buildQROptions(payload, style, PREVIEW_SIZE, 'svg', PREVIEW_BG_ROUND)
+    );
     qrRef.current = qr;
     container.innerHTML = '';
     qr.append(container);
@@ -51,7 +56,9 @@ export function PreviewStage({
 
   useEffect(() => {
     if (!qrRef.current) return;
-    qrRef.current.update(buildQROptions(payload, style, 280, 'svg'));
+    qrRef.current.update(
+      buildQROptions(payload, style, PREVIEW_SIZE, 'svg', PREVIEW_BG_ROUND)
+    );
   }, [payload, style]);
 
   const scan = assessScanability({

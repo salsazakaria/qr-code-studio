@@ -5,7 +5,8 @@ export function buildQROptions(
   payload: string,
   style: QRStyleConfig,
   size: number,
-  drawType: 'svg' | 'canvas' = 'svg'
+  drawType: 'svg' | 'canvas' = 'svg',
+  backgroundRound = 0
 ): Options {
   const dotsGradient = style.useGradient
     ? {
@@ -53,6 +54,7 @@ export function buildQROptions(
     },
     backgroundOptions: {
       color: style.transparentBg ? 'transparent' : style.bgColor,
+      round: backgroundRound,
     },
   };
 }
