@@ -32,14 +32,14 @@ export function Navbar({
       <div className="container navbar__inner">
         <a
           href="#top"
-          className="brand-mark brand-mark--nav"
+          className="brand-mark"
           onClick={(e) => {
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: 'smooth' });
             onNavigate('builder');
           }}
         >
-          <HearthFlameMascot bodyFill="#EC9FD2" eyeFill="var(--bg-canvas)" />
+          <HearthFlameMascot bodyFill="var(--brand-ink)" eyeFill="var(--bg-canvas)" />
           <span className="brand-mark__label">
             <span className="brand-mark__word">
               <span className="brand-mark__hea">hea</span>
