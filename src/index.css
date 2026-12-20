@@ -216,6 +216,10 @@ button {
 }
 
 .nav-pill {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -374,6 +378,10 @@ button {
   font-weight: 600;
   letter-spacing: -0.025em;
   color: var(--ink-primary);
+}
+
+.hero-title__accent {
+  color: var(--brand-pink);
 }
 
 .hero-subtitle {
