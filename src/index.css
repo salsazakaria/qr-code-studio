@@ -63,10 +63,10 @@
   --border-light: transparent;
   --border-dark: transparent;
 
-  --radius-hero: 28px;
-  --radius-card: 24px;
-  --radius-sub: 16px;
-  --radius-input: 14px;
+  --radius-hero: 44px;
+  --radius-card: 40px;
+  --radius-sub: 26px;
+  --radius-input: 18px;
   --radius-pill: 9999px;
 
   --ease-hearth: cubic-bezier(0.22, 1, 0.36, 1);
@@ -424,7 +424,7 @@ button {
 .card {
   background: var(--bg-surface);
   border-radius: var(--radius-card);
-  padding: 24px;
+  padding: 28px;
   border: 1px solid var(--border-light);
 }
 
@@ -953,7 +953,7 @@ button {
   background: var(--stage-bg);
   border: 1px solid var(--stage-border);
   color: var(--stage-ink);
-  padding: 24px;
+  padding: 28px;
   transition: background-color 0.35s var(--ease-hearth), color 0.35s var(--ease-hearth), border-color 0.35s var(--ease-hearth);
 }
 
@@ -1185,7 +1185,7 @@ button {
   flex-direction: column;
   gap: 12px;
   padding: 16px;
-  border-radius: 20px;
+  border-radius: 26px;
   background: var(--bg-subtle);
   border: 1.5px solid transparent;
   transition:
@@ -1439,8 +1439,13 @@ button {
   }
 
   .card {
-    padding: 18px;
-    border-radius: 20px;
+    padding: 20px;
+    border-radius: 32px;
+  }
+
+  .stage {
+    padding: 22px;
+    border-radius: 32px;
   }
 
   .pill-bar {
@@ -1453,10 +1458,6 @@ button {
 
   .field-grid {
     grid-template-columns: 1fr;
-  }
-
-  .stage {
-    padding: 20px;
   }
 
   .dropzone {
