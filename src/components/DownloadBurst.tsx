@@ -126,11 +126,11 @@ export function DownloadBurst({
 
     const exitTimer = window.setTimeout(() => {
       setPhase('exit');
-    }, 1160);
+    }, 1140);
 
     const doneTimer = window.setTimeout(() => {
       completeRef.current();
-    }, 1480);
+    }, 1580);
 
     return () => {
       window.clearTimeout(burstTimer);
