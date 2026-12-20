@@ -65,7 +65,7 @@ export function Footer({
             </h2>
 
             <p className="footer-card__note">
-              Completely free, completely customizable. Zero trackers, zero uploads. Every QR code
+              Completely free, completely customizable, zero trackers, zero uploads, every QR code
               is rendered locally in your browser.
             </p>
 
