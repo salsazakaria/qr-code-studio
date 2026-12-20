@@ -14,16 +14,6 @@ import { WelcomeSplash } from './components/WelcomeSplash';
 
 const STORAGE_KEY = 'hearth-qr-saved-v1';
 const THEME_KEY = 'hearth-qr-mode';
-const WELCOME_KEY = 'hearth-qr-welcomed-v1';
-
-function shouldShowWelcome(): boolean {
-  try {
-    if (window.location.search.includes('welcome')) return true;
-    return localStorage.getItem(WELCOME_KEY) !== '1';
-  } catch {
-    return false;
-  }
-}
 
 function loadInitialTheme(): 'light' | 'dark' {
   try {
@@ -55,15 +45,10 @@ export default function App() {
   const [savedItems, setSavedItems] = useState<SavedQRItem[]>(() => loadSavedItems());
   const [activeSection, setActiveSection] = useState<'builder' | 'presets' | 'saved'>('builder');
   const [toast, setToast] = useState<string | null>(null);
-  const [showWelcome, setShowWelcome] = useState<boolean>(() => shouldShowWelcome());
+  const [showWelcome, setShowWelcome] = useState<boolean>(true);
 
   const handleFinishWelcome = useCallback(() => {
     setShowWelcome(false);
-    try {
-      localStorage.setItem(WELCOME_KEY, '1');
-    } catch {
-      // Ignore storage errors
-    }
   }, []);
 
   const payload = useMemo(() => buildQRPayload(mode, fields), [mode, fields]);
