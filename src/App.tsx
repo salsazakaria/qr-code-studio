@@ -249,6 +249,7 @@ export default function App() {
               activePresetId={activePresetId}
               onStyleChange={handleStyleChange}
               onApplyPreset={handleApplyPreset}
+              onReset={handleReset}
             />
           </div>
 

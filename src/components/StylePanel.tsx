@@ -15,6 +15,7 @@ interface StylePanelProps {
   activePresetId: string | null;
   onStyleChange: (patch: Partial<QRStyleConfig>) => void;
   onApplyPreset: (presetId: string) => void;
+  onReset: () => void;
 }
 
 type StyleTab = 'themes' | 'colors' | 'logo' | 'export';
@@ -53,6 +54,7 @@ export function StylePanel({
   activePresetId,
   onStyleChange,
   onApplyPreset,
+  onReset,
 }: StylePanelProps) {
   const [tab, setTab] = useState<StyleTab>('themes');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -77,7 +79,14 @@ export function StylePanel({
     <section className="card" id="presets">
       <div className="card__header">
         <h2 className="card__title">2. Style & Branding</h2>
-        <span className="card__meta">Hearth Palette</span>
+        <button
+          type="button"
+          className="btn-text-reset"
+          onClick={onReset}
+          title="Reset style and branding to defaults"
+        >
+          Clear
+        </button>
       </div>
 
       <div className="section-tabs" role="tablist" aria-label="Customization panels">
