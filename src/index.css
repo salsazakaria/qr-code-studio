@@ -479,7 +479,7 @@ button {
   flex-wrap: wrap;
   gap: 6px;
   padding: 5px;
-  border-radius: 18px;
+  border-radius: var(--radius-pill);
   background: var(--bg-subtle);
   margin-bottom: 20px;
 }
@@ -1443,6 +1443,10 @@ button {
     border-radius: 20px;
   }
 
+  .pill-bar {
+    border-radius: 26px;
+  }
+
   .preset-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1873,7 +1877,6 @@ button {
   .brand-mark__icon,
   .card,
   .stage,
-  .pill-bar,
   .textarea,
   .color-swatch-input,
   .color-swatch-input::-webkit-color-swatch,
