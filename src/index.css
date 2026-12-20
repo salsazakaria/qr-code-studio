@@ -1325,6 +1325,8 @@ button {
   color: var(--ink-primary);
   font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: background-color 0.25s var(--ease-hearth);
 }
 

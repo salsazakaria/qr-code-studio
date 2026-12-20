@@ -20,11 +20,11 @@ export function SavedHistory({
         <div className="card__header">
           <h2 className="card__title">
             <Bookmark size={18} />
-            <span>Saved in this browser</span>
+            <span>Saved QRs</span>
           </h2>
           {items.length > 0 && (
             <button type="button" className="btn-subtle" onClick={onClearAll}>
-              Clear all
+              Clear
             </button>
           )}
         </div>
