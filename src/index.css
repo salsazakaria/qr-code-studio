@@ -1510,7 +1510,17 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+}
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-github-short {
+  display: none;
 }
 
 .footer-icon-btn {
@@ -1733,6 +1743,30 @@ button {
   .footer-columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px 16px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .footer-links {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .footer-pill {
+    padding: 12px 16px;
+  }
+
+  .footer-github-full {
+    display: none;
+  }
+
+  .footer-github-short {
+    display: inline;
   }
 }
 
@@ -2144,5 +2178,182 @@ button {
   .info-banner,
   .welcome-bubble {
     corner-shape: squircle;
+  }
+}
+
+/* Dopamine Download Celebration Overlay */
+.dl-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 245, 251, 0.72);
+  backdrop-filter: blur(12px);
+  pointer-events: all;
+  opacity: 1;
+  transition: opacity 0.34s var(--ease-hearth);
+}
+
+:root[data-mode='dark'] .dl-overlay {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.dl-overlay--exit {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dl-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.dl-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.dl-badge {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: #EC9FD2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dl-badge--charge {
+  animation: dlCharge 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.dl-badge--burst {
+  animation: dlBurstPop 0.56s cubic-bezier(0.34, 1.75, 0.64, 1) forwards;
+}
+
+.dl-badge--exit {
+  transform: scale(0.92);
+  opacity: 0;
+  transition: transform 0.3s var(--ease-hearth), opacity 0.3s var(--ease-hearth);
+}
+
+.dl-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid #EC9FD2;
+  pointer-events: none;
+}
+
+.dl-ring--1 {
+  animation: dlRipple 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.dl-ring--2 {
+  border-color: #D96BB6;
+  animation: dlRipple 0.86s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+}
+
+.dl-flame {
+  width: 44px;
+  height: 55px;
+  animation: dlFlameSquish 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.dl-check {
+  display: block;
+}
+
+.dl-check__path {
+  stroke-dasharray: 56;
+  stroke-dashoffset: 56;
+  animation: dlCheckDraw 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.06s forwards;
+}
+
+.dl-label {
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  opacity: 0;
+  transform: translateY(10px) scale(0.92);
+  transition: opacity 0.3s var(--ease-hearth), transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dl-label--show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@keyframes dlCharge {
+  0% {
+    transform: scale(0.25);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.06, 0.92);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.84, 1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes dlBurstPop {
+  0% {
+    transform: scale(0.84, 1.12);
+  }
+  38% {
+    transform: scale(1.22, 0.88);
+  }
+  68% {
+    transform: scale(0.95, 1.06);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes dlFlameSquish {
+  0% {
+    transform: scale(0.5);
+  }
+  60% {
+    transform: scale(1.14, 0.88);
+  }
+  100% {
+    transform: scale(0.86, 1.16);
+  }
+}
+
+@keyframes dlRipple {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.45);
+    opacity: 0;
+  }
+}
+
+@keyframes dlCheckDraw {
+  to {
+    stroke-dashoffset: 0;
   }
 }

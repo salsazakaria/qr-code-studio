@@ -12,6 +12,7 @@ import { PreviewStage } from './components/PreviewStage';
 import { SavedHistory } from './components/SavedHistory';
 import { WelcomeSplash } from './components/WelcomeSplash';
 import { Footer } from './components/Footer';
+import { DownloadBurst } from './components/DownloadBurst';
 
 const STORAGE_KEY = 'hearth-qr-saved-v1';
 const THEME_KEY = 'hearth-qr-mode';
@@ -47,6 +48,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<'builder' | 'presets' | 'saved'>('builder');
   const [toast, setToast] = useState<string | null>(null);
   const [showWelcome, setShowWelcome] = useState<boolean>(true);
+  const [downloadBurst, setDownloadBurst] = useState<'PNG' | 'SVG' | null>(null);
 
   const handleFinishWelcome = useCallback(() => {
     setShowWelcome(false);
@@ -117,29 +119,37 @@ export default function App() {
     return `hearth-qr-${slug || 'code'}`;
   }, [mode, fields]);
 
-  const handleDownloadPng = useCallback(async () => {
+  const executeDownloadPng = useCallback(async () => {
     try {
       const exporter = new QRCodeStyling(
         buildQROptions(payload, style, style.exportSize, 'canvas')
       );
       await exporter.download({ name: getFileBaseName(), extension: 'png' });
-      showToast(`Downloaded ${style.exportSize}px PNG`);
     } catch {
       showToast('Could not generate PNG');
     }
   }, [payload, style, getFileBaseName, showToast]);
 
-  const handleDownloadSvg = useCallback(async () => {
+  const executeDownloadSvg = useCallback(async () => {
     try {
       const exporter = new QRCodeStyling(
         buildQROptions(payload, style, style.exportSize, 'svg')
       );
       await exporter.download({ name: getFileBaseName(), extension: 'svg' });
-      showToast('Downloaded crisp vector SVG');
     } catch {
       showToast('Could not generate SVG');
     }
   }, [payload, style, getFileBaseName, showToast]);
+
+  const handleDownloadPng = useCallback(() => {
+    if (downloadBurst) return;
+    setDownloadBurst('PNG');
+  }, [downloadBurst]);
+
+  const handleDownloadSvg = useCallback(() => {
+    if (downloadBurst) return;
+    setDownloadBurst('SVG');
+  }, [downloadBurst]);
 
   const handleCopyImage = useCallback(async () => {
     try {
@@ -238,7 +248,7 @@ export default function App() {
             </h1>
             <p className="hero-subtitle">
               No accounts, no expiring links, no $9.99/mo &ldquo;pro&rdquo; tier. Just custom
-              colors, logos, sexy PNG or SVG, &amp; unlimited downloads.
+              branding, colors, logos, sexy PNG or SVG, &amp; unlimited downloads.
             </p>
           </div>
         </section>
@@ -290,6 +300,16 @@ export default function App() {
           setThemeMode((prev) => (prev === 'dark' ? 'light' : 'dark'))
         }
       />
+
+      {downloadBurst && (
+        <DownloadBurst
+          format={downloadBurst}
+          onTriggerDownload={
+            downloadBurst === 'PNG' ? executeDownloadPng : executeDownloadSvg
+          }
+          onComplete={() => setDownloadBurst(null)}
+        />
+      )}
 
       {toast && (
         <div className="toast" role="status" aria-live="polite">
