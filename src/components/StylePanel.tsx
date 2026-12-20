@@ -9,6 +9,7 @@ import type {
   QRStyleConfig,
 } from '../types/qr';
 import { BUILTIN_LOGOS, STYLE_PRESETS } from '../utils/presets';
+import { useScrollPeek } from '../hooks/useScrollPeek';
 
 interface StylePanelProps {
   style: QRStyleConfig;
@@ -58,6 +59,7 @@ export function StylePanel({
 }: StylePanelProps) {
   const [tab, setTab] = useState<StyleTab>('themes');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const { barRef, peeking } = useScrollPeek();
 
   const handleFileUpload = (file: File | undefined) => {
     if (!file) return;
@@ -89,47 +91,54 @@ export function StylePanel({
         </button>
       </div>
 
-      <div className="pill-bar" role="tablist" aria-label="Customization panels">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === 'themes'}
-          className={`pill-tab ${tab === 'themes' ? 'pill-tab--active' : ''}`}
-          onClick={() => setTab('themes')}
-        >
-          <Shapes size={15} />
-          <span>Themes & Shape</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === 'colors'}
-          className={`pill-tab ${tab === 'colors' ? 'pill-tab--active' : ''}`}
-          onClick={() => setTab('colors')}
-        >
-          <Palette size={15} />
-          <span>Colors</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === 'logo'}
-          className={`pill-tab ${tab === 'logo' ? 'pill-tab--active' : ''}`}
-          onClick={() => setTab('logo')}
-        >
-          <ImagePlus size={15} />
-          <span>Logo</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === 'export'}
-          className={`pill-tab ${tab === 'export' ? 'pill-tab--active' : ''}`}
-          onClick={() => setTab('export')}
-        >
-          <Sliders size={15} />
-          <span>Precision</span>
-        </button>
+      <div
+        ref={barRef}
+        className={`pill-bar ${peeking ? 'pill-bar--peeking' : ''}`}
+        role="tablist"
+        aria-label="Customization panels"
+      >
+        <div className="pill-bar__track">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'themes'}
+            className={`pill-tab ${tab === 'themes' ? 'pill-tab--active' : ''}`}
+            onClick={() => setTab('themes')}
+          >
+            <Shapes size={15} />
+            <span>Themes & Shape</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'colors'}
+            className={`pill-tab ${tab === 'colors' ? 'pill-tab--active' : ''}`}
+            onClick={() => setTab('colors')}
+          >
+            <Palette size={15} />
+            <span>Colors</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'logo'}
+            className={`pill-tab ${tab === 'logo' ? 'pill-tab--active' : ''}`}
+            onClick={() => setTab('logo')}
+          >
+            <ImagePlus size={15} />
+            <span>Logo</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'export'}
+            className={`pill-tab ${tab === 'export' ? 'pill-tab--active' : ''}`}
+            onClick={() => setTab('export')}
+          >
+            <Sliders size={15} />
+            <span>Precision</span>
+          </button>
+        </div>
       </div>
 
       {tab === 'themes' && (

@@ -1,5 +1,6 @@
 import { Globe, Type, Wifi, Mail, Contact, Wallet } from 'lucide-react';
 import type { ContentFields, ContentMode } from '../types/qr';
+import { useScrollPeek } from '../hooks/useScrollPeek';
 
 interface ContentPanelProps {
   mode: ContentMode;
@@ -23,6 +24,8 @@ export function ContentPanel({
   onModeChange,
   onFieldsChange,
 }: ContentPanelProps) {
+  const { barRef, peeking } = useScrollPeek();
+
   return (
     <section className="card" id="builder">
       <div className="card__header">
@@ -30,20 +33,27 @@ export function ContentPanel({
         <span className="card__meta">Updates live as you type</span>
       </div>
 
-      <div className="pill-bar" role="tablist" aria-label="QR content type">
-        {MODES.map(({ id, label, icon: Icon }) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={mode === id}
-            className={`pill-tab ${mode === id ? 'pill-tab--active' : ''}`}
-            onClick={() => onModeChange(id)}
-          >
-            <Icon size={15} />
-            <span>{label}</span>
-          </button>
-        ))}
+      <div
+        ref={barRef}
+        className={`pill-bar ${peeking ? 'pill-bar--peeking' : ''}`}
+        role="tablist"
+        aria-label="QR content type"
+      >
+        <div className="pill-bar__track">
+          {MODES.map(({ id, label, icon: Icon }) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={mode === id}
+              className={`pill-tab ${mode === id ? 'pill-tab--active' : ''}`}
+              onClick={() => onModeChange(id)}
+            >
+              <Icon size={15} />
+              <span>{label}</span>
+            </button>
+          ))}
+        </div>
       </div>
 
       {mode === 'url' && (
