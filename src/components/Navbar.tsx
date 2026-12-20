@@ -5,8 +5,8 @@ import hearthSymbolPinkDark from '../assets/hearth-symbol-pink-dark.svg';
 interface NavbarProps {
   activeSection: 'builder' | 'presets' | 'saved';
   savedCount: number;
-  stageBackdrop: 'dark' | 'light';
-  onToggleStageBackdrop: () => void;
+  themeMode: 'light' | 'dark';
+  onToggleTheme: () => void;
   onQuickDownload: () => void;
   onNavigate: (section: 'builder' | 'presets' | 'saved') => void;
 }
@@ -14,8 +14,8 @@ interface NavbarProps {
 export function Navbar({
   activeSection,
   savedCount,
-  stageBackdrop,
-  onToggleStageBackdrop,
+  themeMode,
+  onToggleTheme,
   onQuickDownload,
   onNavigate,
 }: NavbarProps) {
@@ -78,11 +78,11 @@ export function Navbar({
           <button
             type="button"
             className="icon-circle-btn"
-            onClick={onToggleStageBackdrop}
-            title={`Switch preview stage to ${stageBackdrop === 'dark' ? 'light' : 'dark'}`}
-            aria-label="Toggle preview stage backdrop"
+            onClick={onToggleTheme}
+            title={`Switch to ${themeMode === 'dark' ? 'light' : 'dark'} mode`}
+            aria-label={`Switch to ${themeMode === 'dark' ? 'light' : 'dark'} mode`}
           >
-            {stageBackdrop === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+            {themeMode === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
 
           <button

@@ -14,7 +14,6 @@ import { assessScanability } from '../utils/contrast';
 interface PreviewStageProps {
   payload: string;
   style: QRStyleConfig;
-  stageBackdrop: 'dark' | 'light';
   onDownloadPng: () => void;
   onDownloadSvg: () => void;
   onCopyImage: () => void;
@@ -25,7 +24,6 @@ interface PreviewStageProps {
 export function PreviewStage({
   payload,
   style,
-  stageBackdrop,
   onDownloadPng,
   onDownloadSvg,
   onCopyImage,
@@ -63,12 +61,12 @@ export function PreviewStage({
     gradientEndColor: style.gradientEndColor,
     bgColor: style.bgColor,
     transparentBg: style.transparentBg,
-    stageBackdrop,
+    stageBackdrop: 'dark',
   });
 
   return (
     <aside className="stage-sticky" aria-label="Live QR code preview">
-      <div className={`stage ${stageBackdrop === 'light' ? 'stage--light' : ''}`}>
+      <div className="stage">
         <div className="stage__ribbons" aria-hidden="true">
           <div className="stage__ribbon stage__ribbon--pink" />
           <div className="stage__ribbon stage__ribbon--berry" />

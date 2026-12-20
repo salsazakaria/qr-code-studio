@@ -1,15 +1,31 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mode="light">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#FFF5FB" />
     <meta
       name="description"
-      content="Hearth QR Studio — Instant styled QR code generator with pink Hearth themes, custom logos, scan contrast checks, and PNG/SVG export."
+      content="Completely free QR code generator by Hearth. Style colors, gradients, and logos with live scan-contrast checks — 100% private in your browser."
     />
-    <title>hearth qr — Instant Styled QR Code Studio</title>
+    <title>hearth qr — Completely Free QR Generator</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="hearth qr — Completely Free QR Generator" />
+    <meta
+      property="og:description"
+      content="Style colors, gradients, and logos with live scan-contrast checks. Export vector SVG or high-res PNG — 100% private in your browser."
+    />
+    <meta property="og:image" content="/og-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="hearth qr — Completely Free QR Generator" />
+    <meta
+      name="twitter:description"
+      content="Style colors, gradients, and logos with live scan-contrast checks. Export vector SVG or high-res PNG."
+    />
+    <meta name="twitter:image" content="/og-preview.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,6 +36,16 @@
       href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('hearth-qr-mode');
+          if (saved === 'dark' || saved === 'light') {
+            document.documentElement.dataset.mode = saved;
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

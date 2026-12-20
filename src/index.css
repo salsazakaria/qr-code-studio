@@ -1,9 +1,11 @@
 :root {
-  /* Hearth Habit Design Tokens (from Figma) */
+  color-scheme: light;
+  /* Hearth Habit Light Mode Tokens (light pink canvas preserved) */
   --bg-canvas: #FFF5FB;
   --bg-surface: #FFFFFF;
   --bg-subtle: #F9F2F7;
   --bg-muted: #EFE6EC;
+  --bg-nav: #FFFFFF;
   --bg-dark: #1B1A1A;
   --bg-dark-elevated: #282527;
   --bg-dark-surface: #353033;
@@ -11,6 +13,7 @@
   --bg-berry-deep: #2B1325;
   --bg-berry-mid: #603852;
 
+  --brand-ink: #3A1D33;
   --brand-pink: #EC9FD2;
   --brand-blush: #FFE4F6;
   --brand-rose: #D96BB6;
@@ -20,6 +23,27 @@
   --ink-light: #FFFDFB;
   --ink-muted: #6E6963;
   --ink-dark-muted: #B8A9B3;
+
+  --active-pill-bg: #3A1D33;
+  --active-pill-ink: #FFFDFB;
+  --chip-active-bg: #EC9FD2;
+  --chip-active-ink: #3A1D33;
+  --badge-bg: #FFE4F6;
+  --badge-ink: #3A1D33;
+  --switch-track: #DDD3DA;
+  --switch-on-bg: #3A1D33;
+  --switch-thumb: #FFFFFF;
+  --dropzone-bg: #FFF5FB;
+  --dropzone-hover-bg: #FFE4F6;
+  --dropzone-border: rgba(58, 29, 51, 0.25);
+  --footer-backdrop-bg: #EC9FD2;
+  --toast-bg: #3A1D33;
+  --toast-ink: #FFFDFB;
+  --cta-primary-bg: #FFE4F6;
+  --cta-primary-ink: #3A1D33;
+  --cta-primary-hover-bg: #EC9FD2;
+  --stage-bg: #1B1A1A;
+  --stage-border: transparent;
 
   --accent-peach: #FFD3BF;
   --accent-mint: #2EC08B;
@@ -43,6 +67,51 @@
   --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
 }
 
+/* Hearth Habit Dark Mode Tokens (from hearth-prototype-v1) */
+:root[data-mode='dark'] {
+  color-scheme: dark;
+  --bg-canvas: #000000;
+  --bg-surface: #131315;
+  --bg-subtle: #1E1E1E;
+  --bg-muted: #262626;
+  --bg-nav: rgba(21, 21, 21, 0.92);
+
+  --brand-ink: #EC9FD2;
+  --brand-pink: #EC9FD2;
+  --brand-blush: #3A1D33;
+  --brand-rose: #EC9FD2;
+
+  --ink-primary: #F3F1EE;
+  --ink-muted: #8F8B86;
+  --ink-dark-muted: #A29D97;
+
+  --active-pill-bg: #3A1D33;
+  --active-pill-ink: #FFD6F0;
+  --chip-active-bg: #EC9FD2;
+  --chip-active-ink: #1B1B1B;
+  --badge-bg: #3A1D33;
+  --badge-ink: #FFC9EC;
+  --switch-track: #2E2E2E;
+  --switch-on-bg: #EC9FD2;
+  --switch-thumb: #1B1B1B;
+  --dropzone-bg: #1A1A1D;
+  --dropzone-hover-bg: #261823;
+  --dropzone-border: rgba(236, 159, 210, 0.28);
+  --footer-backdrop-bg: #261321;
+  --toast-bg: #EC9FD2;
+  --toast-ink: #1B1B1B;
+  --cta-primary-bg: #EC9FD2;
+  --cta-primary-ink: #1B1B1B;
+  --cta-primary-hover-bg: #F5B8E0;
+  --stage-bg: #131315;
+  --stage-border: #222222;
+
+  --border-light: #222222;
+  --shadow-float: 0 1px 0 rgba(255, 255, 255, 0.03), 0 16px 40px rgba(0, 0, 0, 0.5);
+  --shadow-pill: 0 2px 12px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
 *,
 *::before,
 *::after {
@@ -63,6 +132,7 @@ body {
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s var(--ease-hearth), color 0.3s var(--ease-hearth);
 }
 
 button,
@@ -115,12 +185,12 @@ button {
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: var(--ink-primary);
+  color: var(--brand-ink);
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 22px;
   letter-spacing: -0.02em;
-  transition: opacity 0.25s var(--ease-hearth);
+  transition: opacity 0.25s var(--ease-hearth), color 0.25s var(--ease-hearth);
 }
 
 .brand-mark:hover {
@@ -132,6 +202,7 @@ button {
   height: 36px;
   border-radius: 12px;
   background: var(--bg-dark);
+  border: 1px solid var(--border-light);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -150,7 +221,8 @@ button {
   gap: 4px;
   padding: 5px;
   border-radius: var(--radius-pill);
-  background: var(--bg-surface);
+  background: var(--bg-nav);
+  backdrop-filter: blur(16px);
   box-shadow: var(--shadow-pill);
   border: 1px solid var(--border-light);
 }
@@ -171,16 +243,16 @@ button {
 }
 
 .nav-pill__link:hover {
-  background: var(--bg-canvas);
+  background: var(--bg-subtle);
 }
 
 .nav-pill__link--active {
-  background: var(--bg-berry);
-  color: var(--ink-light);
+  background: var(--active-pill-bg);
+  color: var(--active-pill-ink);
 }
 
 .nav-pill__link--active:hover {
-  background: var(--bg-berry);
+  background: var(--active-pill-bg);
 }
 
 .nav-pill__badge {
@@ -191,8 +263,8 @@ button {
   height: 19px;
   padding: 0 5px;
   border-radius: var(--radius-pill);
-  background: var(--brand-blush);
-  color: var(--ink-primary);
+  background: var(--badge-bg);
+  color: var(--badge-ink);
   font-size: 11px;
   font-weight: 700;
 }
@@ -208,7 +280,7 @@ button {
   height: 42px;
   border-radius: 50%;
   border: 1px solid var(--border-light);
-  background: var(--bg-surface);
+  background: var(--bg-nav);
   color: var(--ink-primary);
   display: inline-flex;
   align-items: center;
@@ -230,7 +302,7 @@ button {
   border-radius: var(--radius-pill);
   border: none;
   background: var(--brand-pink);
-  color: var(--ink-primary);
+  color: var(--ink-dark);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -254,6 +326,12 @@ button {
 
 .nav-cta--scrolled:hover {
   background: var(--bg-berry-deep);
+}
+
+:root[data-mode='dark'] .nav-cta:hover,
+:root[data-mode='dark'] .nav-cta--scrolled {
+  background: #F5B8E0;
+  color: #1B1B1B;
 }
 
 /* Compact Hero Header */
@@ -386,17 +464,17 @@ button {
 }
 
 .pill-tab:hover {
-  background: rgba(255, 255, 255, 0.8);
+  background: var(--bg-surface);
 }
 
 .pill-tab--active {
-  background: var(--bg-berry);
-  color: var(--ink-light);
+  background: var(--active-pill-bg);
+  color: var(--active-pill-ink);
   box-shadow: 0 3px 10px rgba(58, 29, 51, 0.22);
 }
 
 .pill-tab--active:hover {
-  background: var(--bg-berry);
+  background: var(--active-pill-bg);
 }
 
 /* Form Elements */
@@ -492,13 +570,13 @@ button {
 }
 
 .section-tab--active {
-  background: var(--bg-berry);
-  color: var(--ink-light);
+  background: var(--active-pill-bg);
+  color: var(--active-pill-ink);
   border-color: transparent;
 }
 
 .section-tab--active:hover {
-  background: var(--bg-berry);
+  background: var(--active-pill-bg);
 }
 
 /* Preset Swatches Grid */
@@ -534,9 +612,9 @@ button {
 }
 
 .preset-card--active {
-  border-color: var(--bg-berry);
+  border-color: var(--brand-pink);
   background: var(--bg-surface);
-  box-shadow: 0 0 0 3px rgba(236, 159, 210, 0.35);
+  box-shadow: 0 0 0 3px rgba(236, 159, 210, 0.3);
 }
 
 .preset-swatches {
@@ -588,8 +666,8 @@ button {
 }
 
 .chip--active {
-  background: var(--brand-pink);
-  color: var(--ink-primary);
+  background: var(--chip-active-bg);
+  color: var(--chip-active-ink);
   border-color: rgba(58, 29, 51, 0.16);
 }
 
@@ -668,14 +746,14 @@ button {
   height: 26px;
   border-radius: var(--radius-pill);
   border: none;
-  background: #DDD3DA;
+  background: var(--switch-track);
   padding: 3px;
   flex-shrink: 0;
   transition: background-color 0.25s var(--ease-hearth);
 }
 
 .switch--on {
-  background: var(--bg-berry);
+  background: var(--switch-on-bg);
 }
 
 .switch__thumb {
@@ -683,7 +761,7 @@ button {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: var(--bg-surface);
+  background: var(--switch-thumb);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
   transition: transform 0.25s var(--ease-hearth);
 }
@@ -695,7 +773,7 @@ button {
 /* Range Slider */
 .range-input {
   width: 100%;
-  accent-color: var(--bg-berry);
+  accent-color: var(--brand-pink);
   cursor: pointer;
 }
 
@@ -707,14 +785,14 @@ button {
   gap: 14px;
   padding: 16px;
   border-radius: var(--radius-sub);
-  border: 1.5px dashed rgba(58, 29, 51, 0.25);
-  background: var(--bg-canvas);
+  border: 1.5px dashed var(--dropzone-border);
+  background: var(--dropzone-bg);
   transition: border-color 0.25s var(--ease-hearth), background-color 0.25s var(--ease-hearth);
 }
 
 .dropzone:hover {
   border-color: var(--brand-rose);
-  background: var(--brand-blush);
+  background: var(--dropzone-hover-bg);
 }
 
 .dropzone__info {
@@ -781,8 +859,8 @@ button {
 }
 
 .logo-chip--active {
-  background: var(--bg-berry);
-  color: var(--ink-light);
+  background: var(--active-pill-bg);
+  color: var(--active-pill-ink);
   border-color: transparent;
 }
 
@@ -833,11 +911,12 @@ button {
   width: 100%;
   min-width: 0;
   border-radius: var(--radius-hero);
-  background: var(--bg-dark);
+  background: var(--stage-bg);
+  border: 1px solid var(--stage-border);
   color: var(--ink-light);
   padding: 26px;
   box-shadow: 0 24px 60px rgba(27, 26, 26, 0.24);
-  transition: background-color 0.35s var(--ease-hearth), color 0.35s var(--ease-hearth);
+  transition: background-color 0.35s var(--ease-hearth), color 0.35s var(--ease-hearth), border-color 0.35s var(--ease-hearth);
 }
 
 .stage--light {
@@ -1070,8 +1149,8 @@ button {
   padding: 15px 24px;
   border-radius: var(--radius-pill);
   border: none;
-  background: var(--brand-blush);
-  color: var(--ink-primary);
+  background: var(--cta-primary-bg);
+  color: var(--cta-primary-ink);
   font-size: 15px;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -1082,7 +1161,7 @@ button {
 }
 
 .btn-hearth-primary:hover {
-  background: var(--brand-pink);
+  background: var(--cta-primary-hover-bg);
   transform: translateY(-1px);
   box-shadow: 0 10px 24px rgba(236, 159, 210, 0.34);
 }
@@ -1177,8 +1256,8 @@ button {
   align-items: center;
   padding: 4px 10px;
   border-radius: var(--radius-pill);
-  background: var(--brand-blush);
-  color: var(--ink-primary);
+  background: var(--badge-bg);
+  color: var(--badge-ink);
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
@@ -1214,14 +1293,14 @@ button {
   padding: 7px 14px;
   border-radius: var(--radius-pill);
   border: none;
-  background: var(--bg-berry);
-  color: var(--ink-light);
+  background: var(--chip-active-bg);
+  color: var(--chip-active-ink);
   font-size: 12.5px;
   font-weight: 600;
 }
 
 .saved-btn-load:hover {
-  background: var(--bg-berry-deep);
+  opacity: 0.88;
 }
 
 .saved-btn-del {
@@ -1244,16 +1323,18 @@ button {
 /* Hearth Signature Pink Footer Backdrop */
 .footer-backdrop {
   margin-top: auto;
-  background: var(--brand-pink);
+  background: var(--footer-backdrop-bg);
   padding: 28px 24px 32px;
   border-top-left-radius: 32px;
   border-top-right-radius: 32px;
+  transition: background-color 0.3s var(--ease-hearth);
 }
 
 .footer-card {
   max-width: 1200px;
   margin: 0 auto;
   background: var(--bg-surface);
+  border: 1px solid var(--border-light);
   border-radius: var(--radius-card);
   padding: 24px 28px;
   display: flex;
@@ -1281,7 +1362,7 @@ button {
   gap: 6px;
   padding: 9px 16px;
   border-radius: var(--radius-pill);
-  background: var(--bg-canvas);
+  background: var(--bg-subtle);
   color: var(--ink-primary);
   text-decoration: none;
   font-size: 13.5px;
@@ -1305,8 +1386,8 @@ button {
   gap: 8px;
   padding: 12px 20px;
   border-radius: var(--radius-pill);
-  background: var(--bg-berry);
-  color: var(--ink-light);
+  background: var(--toast-bg);
+  color: var(--toast-ink);
   font-size: 13.5px;
   font-weight: 600;
   box-shadow: 0 12px 30px rgba(27, 26, 26, 0.28);
@@ -1351,8 +1432,8 @@ button {
   gap: 10px;
   padding: 11px 14px;
   border-radius: var(--radius-input);
-  background: var(--brand-blush);
-  color: var(--ink-primary);
+  background: var(--badge-bg);
+  color: var(--badge-ink);
   font-size: 13px;
   font-weight: 500;
 }

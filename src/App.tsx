@@ -12,6 +12,17 @@ import { PreviewStage } from './components/PreviewStage';
 import { SavedHistory } from './components/SavedHistory';
 
 const STORAGE_KEY = 'hearth-qr-saved-v1';
+const THEME_KEY = 'hearth-qr-mode';
+
+function loadInitialTheme(): 'light' | 'dark' {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === 'dark' || saved === 'light') return saved;
+  } catch {
+    // Ignore storage errors
+  }
+  return 'light';
+}
 
 function loadSavedItems(): SavedQRItem[] {
   try {
@@ -29,12 +40,25 @@ export default function App() {
   const [fields, setFields] = useState<ContentFields>(DEFAULT_FIELDS);
   const [style, setStyle] = useState<QRStyleConfig>(DEFAULT_STYLE);
   const [activePresetId, setActivePresetId] = useState<string | null>('hearth-blush');
-  const [stageBackdrop, setStageBackdrop] = useState<'dark' | 'light'>('dark');
+  const [themeMode, setThemeMode] = useState<'light' | 'dark'>(() => loadInitialTheme());
   const [savedItems, setSavedItems] = useState<SavedQRItem[]>(() => loadSavedItems());
   const [activeSection, setActiveSection] = useState<'builder' | 'presets' | 'saved'>('builder');
   const [toast, setToast] = useState<string | null>(null);
 
   const payload = useMemo(() => buildQRPayload(mode, fields), [mode, fields]);
+
+  useEffect(() => {
+    document.documentElement.dataset.mode = themeMode;
+    try {
+      localStorage.setItem(THEME_KEY, themeMode);
+    } catch {
+      // Ignore storage errors
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', themeMode === 'dark' ? '#000000' : '#FFF5FB');
+    }
+  }, [themeMode]);
 
   useEffect(() => {
     try {
@@ -184,9 +208,9 @@ export default function App() {
       <Navbar
         activeSection={activeSection}
         savedCount={savedItems.length}
-        stageBackdrop={stageBackdrop}
-        onToggleStageBackdrop={() =>
-          setStageBackdrop((prev) => (prev === 'dark' ? 'light' : 'dark'))
+        themeMode={themeMode}
+        onToggleTheme={() =>
+          setThemeMode((prev) => (prev === 'dark' ? 'light' : 'dark'))
         }
         onQuickDownload={handleDownloadPng}
         onNavigate={handleNavigate}
@@ -231,7 +255,6 @@ export default function App() {
           <PreviewStage
             payload={payload}
             style={style}
-            stageBackdrop={stageBackdrop}
             onDownloadPng={handleDownloadPng}
             onDownloadSvg={handleDownloadSvg}
             onCopyImage={handleCopyImage}
@@ -252,7 +275,7 @@ export default function App() {
         <div className="footer-card">
           <div>
             <div className="brand-mark footer-card__title" style={{ fontSize: 18 }}>
-              <ShieldCheck size={18} color="#3A1D33" className="footer-card__icon" />
+              <ShieldCheck size={18} color="currentColor" className="footer-card__icon" />
               <span>100% client-side Hearth QR Studio</span>
             </div>
             <p className="footer-card__note">
@@ -278,7 +301,7 @@ export default function App() {
 
       {toast && (
         <div className="toast" role="status" aria-live="polite">
-          <Check size={16} color="#EC9FD2" />
+          <Check size={16} color="currentColor" />
           <span>{toast}</span>
         </div>
       )}
