@@ -50,11 +50,7 @@ export function assessScanability(opts: {
   transparentBg: boolean;
   stageBackdrop: 'dark' | 'light';
 }): ScanabilityAssessment {
-  const effectiveBg = opts.transparentBg
-    ? opts.stageBackdrop === 'dark'
-      ? '#0E0E0E'
-      : '#EC9FD2'
-    : opts.bgColor;
+  const effectiveBg = opts.transparentBg ? '#0E0E0E' : opts.bgColor;
 
   const primaryRatio = getContrastRatio(opts.fgColor, effectiveBg);
   const ratio = opts.useGradient
