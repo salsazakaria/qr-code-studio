@@ -89,9 +89,11 @@ export function Navbar({
             type="button"
             className={`nav-cta ${scrolled ? 'nav-cta--scrolled' : ''}`}
             onClick={onQuickDownload}
+            aria-label="Download PNG"
+            title="Download PNG"
           >
-            <Download size={16} />
-            <span>Download PNG</span>
+            <Download size={17} />
+            <span className="nav-cta__label">Download PNG</span>
           </button>
         </div>
       </div>
