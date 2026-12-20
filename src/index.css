@@ -1857,3 +1857,31 @@ button {
     animation-delay: 0ms !important;
   }
 }
+
+/* Max Corner Smoothing (Figma/iOS-style continuous squircle curvature on all rounded rectangles) */
+@supports (corner-shape: squircle) {
+  .brand-mark__icon,
+  .card,
+  .stage,
+  .qr-frame,
+  .qr-mount,
+  .pill-bar,
+  .input,
+  .textarea,
+  .select,
+  .color-control,
+  .color-swatch-input,
+  .color-swatch-input::-webkit-color-swatch,
+  .toggle-row,
+  .preset-card,
+  .dropzone,
+  .dropzone__preview,
+  .logo-chip__thumb,
+  .saved-card,
+  .footer-backdrop,
+  .footer-card,
+  .info-banner,
+  .welcome-bubble {
+    corner-shape: squircle;
+  }
+}
