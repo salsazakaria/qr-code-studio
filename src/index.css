@@ -200,17 +200,17 @@ button {
 .brand-mark__icon {
   width: 36px;
   height: 36px;
-  border-radius: 12px;
-  background: var(--bg-dark);
-  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  background: #EC9FD2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(58, 29, 51, 0.16);
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(236, 159, 210, 0.32);
 }
 
 .brand-mark__symbol {
-  width: 19px;
+  width: 19.2px;
   height: 24px;
   display: block;
 }

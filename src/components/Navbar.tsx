@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Download, Moon, Sun } from 'lucide-react';
-import hearthSymbolPinkDark from '../assets/hearth-symbol-pink-dark.svg';
+import hearthAppIconSymbol from '../assets/hearth-app-icon-symbol.svg';
 
 interface NavbarProps {
   activeSection: 'builder' | 'presets' | 'saved';
@@ -41,7 +41,7 @@ export function Navbar({
         >
           <span className="brand-mark__icon" aria-hidden="true">
             <img
-              src={hearthSymbolPinkDark}
+              src={hearthAppIconSymbol}
               alt=""
               className="brand-mark__symbol"
             />
