@@ -3,8 +3,8 @@
   /* Hearth Habit Light Mode Tokens (light pink canvas preserved) */
   --bg-canvas: #FFF5FB;
   --bg-surface: #FFFFFF;
-  --bg-subtle: #F9F2F7;
-  --bg-muted: #EFE6EC;
+  --bg-subtle: #F3F3F5;
+  --bg-muted: #E8E8EC;
   --bg-nav: #FFFFFF;
   --bg-dark: #1B1A1A;
   --bg-dark-elevated: #282527;
@@ -24,8 +24,8 @@
   --ink-muted: #6E6963;
   --ink-dark-muted: #B8A9B3;
 
-  --active-pill-bg: #3A1D33;
-  --active-pill-ink: #FFFDFB;
+  --active-pill-bg: #EC9FD2;
+  --active-pill-ink: #1B1A1A;
   --chip-active-bg: #EC9FD2;
   --chip-active-ink: #3A1D33;
   --badge-bg: #FFE4F6;
@@ -82,8 +82,8 @@
   --ink-muted: #8F8B86;
   --ink-dark-muted: #A29D97;
 
-  --active-pill-bg: #3A1D33;
-  --active-pill-ink: #FFD6F0;
+  --active-pill-bg: #EC9FD2;
+  --active-pill-ink: #1B1B1B;
   --chip-active-bg: #EC9FD2;
   --chip-active-ink: #1B1B1B;
   --badge-bg: #3A1D33;
@@ -263,6 +263,11 @@ button {
   color: var(--badge-ink);
   font-size: 11px;
   font-weight: 700;
+}
+
+.nav-pill__link--active .nav-pill__badge {
+  background: rgba(27, 26, 26, 0.14);
+  color: var(--active-pill-ink);
 }
 
 .nav-actions {
