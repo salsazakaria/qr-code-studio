@@ -56,7 +56,7 @@ export function ContentPanel({
             <input
               type="url"
               className="input"
-              placeholder="https://phantom.com"
+              placeholder="https://hearth.app"
               value={fields.url}
               onChange={(e) => onFieldsChange({ url: e.target.value })}
             />
@@ -88,7 +88,7 @@ export function ContentPanel({
             <input
               type="text"
               className="input"
-              placeholder="PhantomStudio-5G"
+              placeholder="HearthStudio-5G"
               value={fields.wifiSsid}
               onChange={(e) => onFieldsChange({ wifiSsid: e.target.value })}
             />
@@ -149,7 +149,7 @@ export function ContentPanel({
             <input
               type="email"
               className="input"
-              placeholder="hello@qrstudio.app"
+              placeholder="hello@hearth.app"
               value={fields.emailTo}
               onChange={(e) => onFieldsChange({ emailTo: e.target.value })}
             />
@@ -218,7 +218,7 @@ export function ContentPanel({
             <input
               type="email"
               className="input"
-              placeholder="alex@studio.dev"
+              placeholder="alex@hearth.app"
               value={fields.vcardEmail}
               onChange={(e) => onFieldsChange({ vcardEmail: e.target.value })}
             />
@@ -229,7 +229,7 @@ export function ContentPanel({
             <input
               type="text"
               className="input"
-              placeholder="Daily Ship Lab"
+              placeholder="Hearth Habit Lab"
               value={fields.vcardOrg}
               onChange={(e) => onFieldsChange({ vcardOrg: e.target.value })}
             />
@@ -240,7 +240,7 @@ export function ContentPanel({
             <input
               type="url"
               className="input"
-              placeholder="https://phantom.com"
+              placeholder="https://hearth.app"
               value={fields.vcardWebsite}
               onChange={(e) => onFieldsChange({ vcardWebsite: e.target.value })}
             />

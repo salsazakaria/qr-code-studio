@@ -70,9 +70,9 @@ export function PreviewStage({
     <aside className="stage-sticky" aria-label="Live QR code preview">
       <div className={`stage ${stageBackdrop === 'light' ? 'stage--light' : ''}`}>
         <div className="stage__ribbons" aria-hidden="true">
-          <div className="stage__ribbon stage__ribbon--violet" />
-          <div className="stage__ribbon stage__ribbon--blue" />
-          <div className="stage__ribbon stage__ribbon--gold" />
+          <div className="stage__ribbon stage__ribbon--pink" />
+          <div className="stage__ribbon stage__ribbon--berry" />
+          <div className="stage__ribbon stage__ribbon--peach" />
         </div>
 
         <div className="stage__content">
@@ -88,7 +88,7 @@ export function PreviewStage({
                 type="button"
                 className="stage-icon-btn"
                 onClick={onReset}
-                title="Reset style to Phantom Lavender"
+                title="Reset style to Hearth Blush"
                 aria-label="Reset style"
               >
                 <RotateCcw size={15} />
@@ -114,7 +114,7 @@ export function PreviewStage({
           <div className="stage__actions">
             <button
               type="button"
-              className="btn-phantom-primary"
+              className="btn-hearth-primary"
               onClick={onDownloadPng}
             >
               <Download size={18} />

@@ -77,7 +77,7 @@ export function StylePanel({
     <section className="card" id="presets">
       <div className="card__header">
         <h2 className="card__title">2. Style & Branding</h2>
-        <span className="card__meta">Phantom Palette</span>
+        <span className="card__meta">Hearth Palette</span>
       </div>
 
       <div className="section-tabs" role="tablist" aria-label="Customization panels">
@@ -392,7 +392,7 @@ export function StylePanel({
                 {style.logoDataUrl ? (
                   <img src={style.logoDataUrl} alt="Selected logo" />
                 ) : (
-                  <Sparkles size={20} color="#7B69E8" />
+                  <Sparkles size={20} color="#D96BB6" />
                 )}
               </div>
               <div>
@@ -457,7 +457,13 @@ export function StylePanel({
                     })
                   }
                 >
-                  <img src={item.dataUrl} alt="" />
+                  <span
+                    className={`logo-chip__thumb ${
+                      item.thumbTone ? `logo-chip__thumb--${item.thumbTone}` : ''
+                    }`}
+                  >
+                    <img src={item.dataUrl} alt="" />
+                  </span>
                   <span>{item.label}</span>
                 </button>
               ))}

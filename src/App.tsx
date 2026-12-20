@@ -28,7 +28,7 @@ export default function App() {
   const [mode, setMode] = useState<ContentMode>('url');
   const [fields, setFields] = useState<ContentFields>(DEFAULT_FIELDS);
   const [style, setStyle] = useState<QRStyleConfig>(DEFAULT_STYLE);
-  const [activePresetId, setActivePresetId] = useState<string | null>('phantom-lavender');
+  const [activePresetId, setActivePresetId] = useState<string | null>('hearth-blush');
   const [stageBackdrop, setStageBackdrop] = useState<'dark' | 'light'>('dark');
   const [savedItems, setSavedItems] = useState<SavedQRItem[]>(() => loadSavedItems());
   const [activeSection, setActiveSection] = useState<'builder' | 'presets' | 'saved'>('builder');
@@ -73,8 +73,8 @@ export default function App() {
 
   const handleReset = useCallback(() => {
     setStyle(DEFAULT_STYLE);
-    setActivePresetId('phantom-lavender');
-    showToast('Reset to Phantom Lavender');
+    setActivePresetId('hearth-blush');
+    showToast('Reset to Hearth Blush');
   }, [showToast]);
 
   const getFileBaseName = useCallback(() => {
@@ -83,7 +83,7 @@ export default function App() {
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '')
       .slice(0, 28);
-    return `qr-studio-${slug || 'code'}`;
+    return `hearth-qr-${slug || 'code'}`;
   }, [mode, fields]);
 
   const handleDownloadPng = useCallback(async () => {
@@ -248,8 +248,8 @@ export default function App() {
         <div className="footer-card">
           <div>
             <div className="brand-mark" style={{ fontSize: 18 }}>
-              <ShieldCheck size={18} color="#3C315B" />
-              <span>100% client-side QR Studio</span>
+              <ShieldCheck size={18} color="#3A1D33" />
+              <span>100% client-side Hearth QR Studio</span>
             </div>
             <p className="footer-card__note">
               Zero trackers, zero uploads. Every QR code is rendered locally in your browser.
@@ -274,7 +274,7 @@ export default function App() {
 
       {toast && (
         <div className="toast" role="status" aria-live="polite">
-          <Check size={16} color="#AB9FF2" />
+          <Check size={16} color="#EC9FD2" />
           <span>{toast}</span>
         </div>
       )}

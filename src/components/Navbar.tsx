@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Download, Moon, Sun } from 'lucide-react';
+import hearthSymbolPinkDark from '../assets/hearth-symbol-pink-dark.svg';
 
 interface NavbarProps {
   activeSection: 'builder' | 'presets' | 'saved';
@@ -39,20 +40,13 @@ export function Navbar({
           }}
         >
           <span className="brand-mark__icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <rect x="2.5" y="2.5" width="7" height="7" rx="2.2" stroke="#AB9FF2" strokeWidth="2.2" />
-              <rect x="4.8" y="4.8" width="2.4" height="2.4" rx="0.8" fill="#FDFCFE" />
-              <rect x="14.5" y="2.5" width="7" height="7" rx="2.2" stroke="#AB9FF2" strokeWidth="2.2" />
-              <rect x="16.8" y="4.8" width="2.4" height="2.4" rx="0.8" fill="#FDFCFE" />
-              <rect x="2.5" y="14.5" width="7" height="7" rx="2.2" stroke="#AB9FF2" strokeWidth="2.2" />
-              <rect x="4.8" y="16.8" width="2.4" height="2.4" rx="0.8" fill="#FDFCFE" />
-              <rect x="14.5" y="14.5" width="3" height="3" rx="1" fill="#E2DFFE" />
-              <rect x="18.5" y="18.5" width="3" height="3" rx="1" fill="#AB9FF2" />
-              <rect x="18.5" y="14.5" width="3" height="3" rx="1" fill="#FDFCFE" />
-              <rect x="14.5" y="18.5" width="3" height="3" rx="1" fill="#FDFCFE" />
-            </svg>
+            <img
+              src={hearthSymbolPinkDark}
+              alt=""
+              className="brand-mark__symbol"
+            />
           </span>
-          <span>qr studio</span>
+          <span>hearth qr</span>
         </a>
 
         <nav className="nav-pill" aria-label="Primary navigation">

@@ -8,22 +8,22 @@ export function buildQRPayload(mode: ContentMode, fields: ContentFields): string
   switch (mode) {
     case 'url': {
       const trimmed = fields.url.trim();
-      return trimmed || 'https://phantom.com';
+      return trimmed || 'https://hearth.app';
     }
 
     case 'text': {
-      return fields.text.trim() || 'Crafted with QR Studio';
+      return fields.text.trim() || 'Crafted with Hearth QR Studio';
     }
 
     case 'wifi': {
-      const ssid = escapeWifi(fields.wifiSsid.trim() || 'PhantomGuest');
+      const ssid = escapeWifi(fields.wifiSsid.trim() || 'HearthGuest');
       const pass = fields.wifiEncryption === 'nopass' ? '' : escapeWifi(fields.wifiPassword);
       const hidden = fields.wifiHidden ? 'H:true;' : '';
       return `WIFI:T:${fields.wifiEncryption};S:${ssid};P:${pass};${hidden};`;
     }
 
     case 'email': {
-      const to = fields.emailTo.trim() || 'hello@example.com';
+      const to = fields.emailTo.trim() || 'hello@hearth.app';
       const params = new URLSearchParams();
       if (fields.emailSubject.trim()) params.set('subject', fields.emailSubject.trim());
       if (fields.emailBody.trim()) params.set('body', fields.emailBody.trim());
@@ -66,11 +66,11 @@ export function buildQRPayload(mode: ContentMode, fields: ContentFields): string
 export function getReadableLabel(mode: ContentMode, fields: ContentFields): string {
   switch (mode) {
     case 'url':
-      return fields.url.trim().replace(/^https?:\/\//, '').slice(0, 32) || 'phantom.com';
+      return fields.url.trim().replace(/^https?:\/\//, '').slice(0, 32) || 'hearth.app';
     case 'text':
       return fields.text.trim().slice(0, 32) || 'Plain Text';
     case 'wifi':
-      return `Wi-Fi · ${fields.wifiSsid.trim() || 'PhantomGuest'}`;
+      return `Wi-Fi · ${fields.wifiSsid.trim() || 'HearthGuest'}`;
     case 'email':
       return fields.emailTo.trim() || 'Email';
     case 'vcard': {
